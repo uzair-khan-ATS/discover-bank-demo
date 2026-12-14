@@ -1,0 +1,59 @@
+{
+ "activities": {
+  "bank_failure.faildate#ASSISTANCE": "Assistance transaction occurred",
+  "bank_failure.faildate#FAILURE": "Bank failed",
+  "bank_failure.resdate#ASSISTANCE": "Assistance transaction resolved",
+  "bank_failure.resdate#FAILURE": "Failed bank resolved",
+  "branch.acqdate": "Branch acquired",
+  "branch.estymd": "Branch established",
+  "institution.effdate": "Institution record updated",
+  "institution.estymd": "Institution established",
+  "institution.insdate": "Deposit insurance obtained",
+  "institution.repdte": "Latest report filed",
+  "quarterly_financials.repdte": "Quarterly financials reported",
+  "structure_event.effdate#Absorbtion - Without Assistance": "Institution absorbed unassisted",
+  "structure_event.effdate#Affiliated Institution Merger (Pooling) (i_e_ Corporate Reorganization": "Affiliate merger completed",
+  "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure": "Branch acquired via merger",
+  "structure_event.effdate#Branch Closing": "Branch closed",
+  "structure_event.effdate#Branch Opening": "Branch opened",
+  "structure_event.effdate#Branch Purchased": "Branch purchased",
+  "structure_event.effdate#Branch Sold": "Branch sold",
+  "structure_event.effdate#Bridge Bank Resolution": "Bridge bank resolution completed",
+  "structure_event.effdate#Change in Chartering Agency": "Chartering agency changed",
+  "structure_event.effdate#Change in Class": "Charter class changed",
+  "structure_event.effdate#Change in Insurance Status - ONI Becomes Insured": "Uninsured institution became insured",
+  "structure_event.effdate#Change in Legal Name (FO or BR)": "Legal name changed",
+  "structure_event.effdate#Change in Organization Type": "Organization type changed",
+  "structure_event.effdate#Change in Physical Location (FO or BR)": "Physical location changed",
+  "structure_event.effdate#Change in Primary Regulatory Agency": "Primary regulator changed",
+  "structure_event.effdate#Closing - Voluntary": "Voluntarily closed",
+  "structure_event.effdate#Consolidated - Without Assistance": "Consolidated without assistance",
+  "structure_event.effdate#Failure - Whole Institution": "Whole institution failed",
+  "structure_event.effdate#Institution Becomes a Member of FRS (Federal Reserve System)": "Federal Reserve membership joined",
+  "structure_event.effdate#Institution Withdraws from FRS (Federal Reserve System)": "Federal Reserve membership withdrawn",
+  "structure_event.effdate#Merger -Without Assistance": "Merged without assistance",
+  "structure_event.effdate#New Institution": "New institution chartered",
+  "structure_event.effdate#Participated in Absorbtion/Consolidation/Merger": "Acquirer completed merger",
+  "structure_event.effdate#Participated in FDIC Assisted Merger": "FDIC-assisted merger completed",
+  "structure_event.effdate#Phantom (Interim) Corporate Reorganization": "Interim reorganization completed",
+  "structure_event.effdate#Trust Powers Granted": "Trust powers granted"
+ },
+ "processes": {
+  "branch": {
+   "name": "Branch lifecycle",
+   "purpose": "Branch establishment, acquisition, sale, relocation and closure over time"
+  },
+  "institution": {
+   "name": "Institution lifecycle",
+   "purpose": "Bank charter, insurance, regulatory changes, mergers, reporting and failure resolution"
+  },
+  "branch_network": {
+   "name": "Branch network changes",
+   "purpose": "What happens to a branch after it opens, is bought or comes over in a merger, through to its sale or closure"
+  }
+ },
+ "workflows": [
+  "branch_network"
+ ],
+ "default_process": "branch_network"
+}

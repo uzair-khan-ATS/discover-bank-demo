@@ -1,0 +1,1922 @@
+{
+  "version": 1,
+  "dialect": "postgresql",
+  "schema": null,
+  "default_schema": "public",
+  "tables": {
+    "bank_failure": {
+      "rows": 4120,
+      "primary_key": [
+        "failure_id"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "failure_id": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 4120,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "fin": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 3170,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cert": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3632,
+          "null_share": 0.1184,
+          "distinct": 3588,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 3720,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "city": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 2125,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "pstalp": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 54,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "faildate": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 1877,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "failyr": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 88,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "resdate": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3537,
+          "null_share": 0.1415,
+          "distinct": 1392,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "restype": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "restype1": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 11,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "chclass1": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 7,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "qbfasset": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3966,
+          "null_share": 0.0374,
+          "distinct": 3891,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "qbfdep": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4118,
+          "null_share": 0.0005,
+          "distinct": 3984,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cost": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 3482,
+          "null_share": 0.1549,
+          "distinct": 3397,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "uninsdep": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 167,
+          "null_share": 0.9595,
+          "distinct": 167,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bidname": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 2044,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bidcity": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 1118,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bidstate": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 57,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "savr": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 6,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "fund": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4120,
+          "null_share": 0.0,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "branch": {
+      "rows": 77954,
+      "primary_key": [
+        "uninum"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "uninum": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 77954,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "cert": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 4190,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 3692,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "offname": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 47037,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "offnum": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 9904,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "mainoff": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "servtype": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 14,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "servtype_desc": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 17,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "address": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 72960,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "city": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 10204,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "stalp": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77151,
+          "null_share": 0.0103,
+          "distinct": 58,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "zip": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 18009,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "county": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77148,
+          "null_share": 0.0103,
+          "distinct": 1919,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "stcnty": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 3201,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "latitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 76051,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "longitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 76084,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "estymd": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 21448,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "acqdate": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 44150,
+          "null_share": 0.4336,
+          "distinct": 3724,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cbsa": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68340,
+          "null_share": 0.1233,
+          "distinct": 936,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cbsa_metro_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59698,
+          "null_share": 0.2342,
+          "distinct": 390,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bkclass": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 7,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "fi_uninum": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 77954,
+          "null_share": 0.0,
+          "distinct": 4190,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "consumer_complaint": {
+      "rows": 203491,
+      "primary_key": [
+        "complaint_id"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "complaint_id": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 203491,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "date_received": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 487,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "product": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 12,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "sub_product": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 56,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "issue": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 89,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "sub_issue": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 178399,
+          "null_share": 0.1233,
+          "distinct": 209,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "company": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 906,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "state": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 201895,
+          "null_share": 0.0078,
+          "distinct": 60,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "zip_code": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203457,
+          "null_share": 0.0002,
+          "distinct": 14753,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "submitted_via": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "date_sent_to_company": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 510,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "company_response_to_consumer": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "timely_response": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 203491,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "company_public_response": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 76742,
+          "null_share": 0.6229,
+          "distinct": 9,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "tags": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 31351,
+          "null_share": 0.8459,
+          "distinct": 3,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "consumer_consent_provided": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 164921,
+          "null_share": 0.1895,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "consumer_disputed": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 0,
+          "null_share": 1.0,
+          "distinct": 0,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "consumer_complaint_narrative": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 105256,
+          "null_share": 0.4827,
+          "distinct": 94621,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "institution": {
+      "rows": 27839,
+      "primary_key": [
+        "cert"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "cert": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 27839,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 22979,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "city": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 7162,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "stalp": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 56,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "stname": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 56,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "zip": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 12553,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "county": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 1750,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "address": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27838,
+          "null_share": 0.0,
+          "distinct": 23520,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "latitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 23570,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "longitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 23566,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "bkclass": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27838,
+          "null_share": 0.0,
+          "distinct": 9,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "charter": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 7309,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "chrtagnt": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 4,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "regagnt": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 5,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "fed_rssd": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 26581,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "rssdhcr": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 17085,
+          "null_share": 0.3863,
+          "distinct": 8740,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "namehcr": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 17085,
+          "null_share": 0.3863,
+          "distinct": 8144,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "stalphcr": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 17085,
+          "null_share": 0.3863,
+          "distinct": 54,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "estymd": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 12764,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "insdate": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27675,
+          "null_share": 0.0059,
+          "distinct": 9077,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "endefymd": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23624,
+          "null_share": 0.1514,
+          "distinct": 7401,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "effdate": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 7736,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "active": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "inactive": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "asset": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 23136,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "dep": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 22805,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "depdom": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 22803,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "eq": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23792,
+          "null_share": 0.1454,
+          "distinct": 18963,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "netinc": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 10234,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "roa": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 23748,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "roe": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 6762,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "offices": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4190,
+          "null_share": 0.8495,
+          "distinct": 153,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "offdom": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 305,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "specgrpn": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 9,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "webaddr": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 4126,
+          "null_share": 0.8518,
+          "distinct": 4097,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cbsa": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23202,
+          "null_share": 0.1666,
+          "distinct": 920,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cfpbflag": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "mdi_status_desc": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 27839,
+          "null_share": 0.0,
+          "distinct": 10,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "lei": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 2829,
+          "null_share": 0.8984,
+          "distinct": 2817,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "repdte": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 23834,
+          "null_share": 0.1439,
+          "distinct": 171,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "changec1": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 24388,
+          "null_share": 0.124,
+          "distinct": 23,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "quarterly_financials": {
+      "rows": 149112,
+      "primary_key": [
+        "cert",
+        "repdte"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "cert": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 5517,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "repdte": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 31,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 5111,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "stalp": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149081,
+          "null_share": 0.0002,
+          "distinct": 55,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "asset": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 138219,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "dep": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 134582,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "depdom": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 134565,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "depins": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 130305,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "depunins": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 107164,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "coredep": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 148585,
+          "null_share": 0.0035,
+          "distinct": 132922,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "eq": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 148585,
+          "null_share": 0.0035,
+          "distinct": 87854,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "netinc": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 148585,
+          "null_share": 0.0035,
+          "distinct": 30234,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "roa": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 148512,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "roe": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 148440,
+          "null_share": 0.0045,
+          "distinct": 7675,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "nimy": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 148383,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "lnlsnet": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 130576,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "lnlsdepr": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 146253,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "nclnlsr": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 127637,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "ntlnlsr": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 123767,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "elnatry": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 148585,
+          "null_share": 0.0035,
+          "distinct": 841,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "sc": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 103805,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "rbc1aaj": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 148540,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "numemp": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 148585,
+          "null_share": 0.0035,
+          "distinct": 4133,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "offdom": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 149112,
+          "null_share": 0.0,
+          "distinct": 831,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    },
+    "structure_event": {
+      "rows": 68251,
+      "primary_key": [
+        "event_id"
+      ],
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "columns": {
+        "event_id": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": false,
+          "primary_key": true,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 68251,
+          "distinct_exact": true,
+          "unique_in_data": true
+        },
+        "transnum": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 45096,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "cert": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 66640,
+          "null_share": 0.0236,
+          "distinct": 5869,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "instname": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 62685,
+          "null_share": 0.0816,
+          "distinct": 4688,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "uninum": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 50965,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "fi_uninum": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 62685,
+          "null_share": 0.0816,
+          "distinct": 3603,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "org_role_cde": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "changecode": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 26,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "changecode_desc": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 26,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "effdate": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 2763,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "procdate": {
+          "type": "DATE",
+          "family": "temporal",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 2701,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "acq_uninum": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 63786,
+          "null_share": 0.0654,
+          "distinct": 1381,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "out_uninum": {
+          "type": "BIGINT",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 63786,
+          "null_share": 0.0654,
+          "distinct": 2169,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "off_num": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 64446,
+          "null_share": 0.0558,
+          "distinct": 9021,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "off_name": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59602,
+          "null_share": 0.1267,
+          "distinct": 33319,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "off_pcity": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59602,
+          "null_share": 0.1267,
+          "distinct": 7660,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "off_pstalp": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59506,
+          "null_share": 0.1281,
+          "distinct": 56,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "off_cntyname": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59502,
+          "null_share": 0.1282,
+          "distinct": 1698,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "off_latitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59981,
+          "null_share": 0.1212,
+          "distinct": 49657,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "off_longitude": {
+          "type": "DOUBLE PRECISION",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59981,
+          "null_share": 0.1212,
+          "distinct": 49669,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "off_servtype_desc": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 59602,
+          "null_share": 0.1267,
+          "distinct": 14,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "class_type_desc": {
+          "type": "TEXT",
+          "family": "text",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 3,
+          "distinct_exact": true,
+          "unique_in_data": false
+        },
+        "relocate_flag": {
+          "type": "INTEGER",
+          "family": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "non_null": 68251,
+          "null_share": 0.0,
+          "distinct": 2,
+          "distinct_exact": true,
+          "unique_in_data": false
+        }
+      }
+    }
+  },
+  "links": [
+    {
+      "child_table": "bank_failure",
+      "child_columns": [
+        "failyr"
+      ],
+      "parent_table": "bank_failure",
+      "parent_columns": [
+        "failure_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "branch",
+      "child_columns": [
+        "servtype"
+      ],
+      "parent_table": "bank_failure",
+      "parent_columns": [
+        "failure_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "institution",
+      "child_columns": [
+        "changec1"
+      ],
+      "parent_table": "bank_failure",
+      "parent_columns": [
+        "failure_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "institution",
+      "child_columns": [
+        "offices"
+      ],
+      "parent_table": "consumer_complaint",
+      "parent_columns": [
+        "complaint_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "structure_event",
+      "child_columns": [
+        "changecode"
+      ],
+      "parent_table": "bank_failure",
+      "parent_columns": [
+        "failure_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "branch",
+      "child_columns": [
+        "offnum"
+      ],
+      "parent_table": "consumer_complaint",
+      "parent_columns": [
+        "complaint_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9999,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "structure_event",
+      "child_columns": [
+        "cert"
+      ],
+      "parent_table": "consumer_complaint",
+      "parent_columns": [
+        "complaint_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "structure_event",
+      "child_columns": [
+        "off_num"
+      ],
+      "parent_table": "consumer_complaint",
+      "parent_columns": [
+        "complaint_id"
+      ],
+      "source": "discovered",
+      "evidence": "format_match",
+      "coverage": 0.9999,
+      "transform": [
+        "trim"
+      ],
+      "status": "candidate",
+      "kept_by_pii": true
+    },
+    {
+      "child_table": "bank_failure",
+      "child_columns": [
+        "failyr"
+      ],
+      "parent_table": "consumer_complaint",
+      "parent_columns": [
+        "complaint_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "branch",
+      "child_columns": [
+        "servtype"
+      ],
+      "parent_table": "consumer_complaint",
+      "parent_columns": [
+        "complaint_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "institution",
+      "child_columns": [
+        "changec1"
+      ],
+      "parent_table": "consumer_complaint",
+      "parent_columns": [
+        "complaint_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": false
+    },
+    {
+      "child_table": "structure_event",
+      "child_columns": [
+        "changecode"
+      ],
+      "parent_table": "consumer_complaint",
+      "parent_columns": [
+        "complaint_id"
+      ],
+      "source": "discovered",
+      "evidence": "sql_containment",
+      "coverage": 1.0,
+      "transform": [],
+      "status": "candidate",
+      "kept_by_pii": true
+    }
+  ],
+  "link_discovery": {
+    "mode": "fast"
+  },
+  "facts_engine": {
+    "stats": [],
+    "spark": [],
+    "sql": [
+      "bank_failure",
+      "branch",
+      "consumer_complaint",
+      "institution",
+      "quarterly_financials",
+      "structure_event"
+    ]
+  },
+  "seconds": 12.694
+}

@@ -1,0 +1,673 @@
+{
+  "dates": {
+    "found": [
+      {
+        "table": "bank_failure",
+        "column": "faildate",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "resdate": {
+            "later": 0.0,
+            "same": 0.912,
+            "earlier": 0.088,
+            "median_gap_days": 0.0,
+            "rows": 1417
+          }
+        }
+      },
+      {
+        "table": "bank_failure",
+        "column": "resdate",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.142,
+        "compared_with_other_dates": {
+          "faildate": {
+            "later": 0.088,
+            "same": 0.912,
+            "earlier": 0.0,
+            "median_gap_days": 0.0,
+            "rows": 1417
+          }
+        }
+      },
+      {
+        "table": "branch",
+        "column": "estymd",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "acqdate": {
+            "later": 0.0,
+            "same": 0.067,
+            "earlier": 0.933,
+            "median_gap_days": -36901.0,
+            "rows": 1335
+          }
+        }
+      },
+      {
+        "table": "branch",
+        "column": "acqdate",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.434,
+        "compared_with_other_dates": {
+          "estymd": {
+            "later": 0.933,
+            "same": 0.067,
+            "earlier": 0.0,
+            "median_gap_days": 36901.0,
+            "rows": 1335
+          }
+        }
+      },
+      {
+        "table": "consumer_complaint",
+        "column": "date_received",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "date_sent_to_company": {
+            "later": 0.0,
+            "same": 0.872,
+            "earlier": 0.128,
+            "median_gap_days": 0.0,
+            "rows": 2000
+          }
+        }
+      },
+      {
+        "table": "consumer_complaint",
+        "column": "date_sent_to_company",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "date_received": {
+            "later": 0.128,
+            "same": 0.872,
+            "earlier": 0.0,
+            "median_gap_days": 0.0,
+            "rows": 2000
+          }
+        }
+      },
+      {
+        "table": "institution",
+        "column": "estymd",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "insdate": {
+            "later": 0.0,
+            "same": 0.007,
+            "earlier": 0.993,
+            "median_gap_days": -10227.0,
+            "rows": 1998
+          },
+          "endefymd": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -33296.0,
+            "rows": 1587
+          },
+          "effdate": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -35452.0,
+            "rows": 2000
+          },
+          "repdte": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -36888.0,
+            "rows": 1757
+          }
+        }
+      },
+      {
+        "table": "institution",
+        "column": "insdate",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.006,
+        "compared_with_other_dates": {
+          "estymd": {
+            "later": 0.993,
+            "same": 0.007,
+            "earlier": 0.0,
+            "median_gap_days": 10227.0,
+            "rows": 1998
+          },
+          "endefymd": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -22292.0,
+            "rows": 1586
+          },
+          "effdate": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -23476.0,
+            "rows": 1998
+          },
+          "repdte": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -24379.0,
+            "rows": 1755
+          }
+        }
+      },
+      {
+        "table": "institution",
+        "column": "endefymd",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.151,
+        "compared_with_other_dates": {
+          "estymd": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 33296.0,
+            "rows": 1587
+          },
+          "insdate": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 22292.0,
+            "rows": 1586
+          },
+          "effdate": {
+            "later": 0.0,
+            "same": 1.0,
+            "earlier": 0.0,
+            "median_gap_days": 0.0,
+            "rows": 1587
+          },
+          "repdte": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 42.0,
+            "rows": 1344
+          }
+        }
+      },
+      {
+        "table": "institution",
+        "column": "effdate",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "estymd": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 35466.0,
+            "rows": 2000
+          },
+          "insdate": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 23498.0,
+            "rows": 1998
+          },
+          "endefymd": {
+            "later": 0.0,
+            "same": 1.0,
+            "earlier": 0.0,
+            "median_gap_days": 0.0,
+            "rows": 1587
+          },
+          "repdte": {
+            "later": 0.771,
+            "same": 0.0,
+            "earlier": 0.229,
+            "median_gap_days": 29.0,
+            "rows": 1757
+          }
+        }
+      },
+      {
+        "table": "institution",
+        "column": "repdte",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.144,
+        "compared_with_other_dates": {
+          "estymd": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 36888.0,
+            "rows": 1757
+          },
+          "insdate": {
+            "later": 1.0,
+            "same": 0.0,
+            "earlier": 0.0,
+            "median_gap_days": 24379.0,
+            "rows": 1755
+          },
+          "endefymd": {
+            "later": 0.0,
+            "same": 0.0,
+            "earlier": 1.0,
+            "median_gap_days": -42.0,
+            "rows": 1344
+          },
+          "effdate": {
+            "later": 0.229,
+            "same": 0.0,
+            "earlier": 0.771,
+            "median_gap_days": -29.0,
+            "rows": 1757
+          }
+        }
+      },
+      {
+        "table": "quarterly_financials",
+        "column": "repdte",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0
+      },
+      {
+        "table": "structure_event",
+        "column": "effdate",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "procdate": {
+            "later": 0.001,
+            "same": 0.025,
+            "earlier": 0.974,
+            "median_gap_days": -16.0,
+            "rows": 2000
+          }
+        }
+      },
+      {
+        "table": "structure_event",
+        "column": "procdate",
+        "kind": "declared",
+        "status": "event",
+        "null_share": 0.0,
+        "compared_with_other_dates": {
+          "effdate": {
+            "later": 0.974,
+            "same": 0.025,
+            "earlier": 0.001,
+            "median_gap_days": 17.0,
+            "rows": 2000
+          }
+        }
+      }
+    ],
+    "candidates": [],
+    "chosen": {},
+    "include": [],
+    "planned": [],
+    "exclude": [
+      "institution.endefymd",
+      "structure_event.procdate"
+    ],
+    "confirmed": [
+      "bank_failure.faildate",
+      "bank_failure.resdate",
+      "branch.estymd",
+      "branch.acqdate",
+      "consumer_complaint.date_received",
+      "consumer_complaint.date_sent_to_company",
+      "institution.estymd",
+      "institution.insdate",
+      "institution.effdate",
+      "institution.repdte",
+      "quarterly_financials.repdte",
+      "structure_event.effdate"
+    ],
+    "reasons": {
+      "bank_failure.faildate": "Marks the moment a bank failed; essentially same-day as resdate (91% same), consistent with a single failure event recorded with resolution concurrently.",
+      "bank_failure.resdate": "Resolution date is a distinct business step (closing/resolving the failed bank) that happens at or after faildate; no evidence it is planned in advance, so it stands as its own event.",
+      "branch.estymd": "Establishment date of the branch; a real step that happened, consistently earlier than acquisition date (93% earlier), fitting a lifecycle event.",
+      "branch.acqdate": "Acquisition date is a business step occurring after establishment; large null_share (43%) is consistent with not all branches being acquired, not with being planned or system-generated.",
+      "consumer_complaint.date_received": "The moment the complaint was received, a clear event; consistent ordering with date_sent_to_company (87% same day, 13% earlier) supports this.",
+      "consumer_complaint.date_sent_to_company": "The moment the complaint was forwarded to the company; a real business step, not planned, occurring at or after receipt.",
+      "institution.estymd": "Establishment date of the institution; consistently earliest among related dates by tens of thousands of days, fitting a foundational lifecycle event.",
+      "institution.insdate": "Insurance date, a distinct business step occurring after establishment; consistently earlier than effdate/endefymd/repdte, fitting a sequential event.",
+      "institution.endefymd": "Identical to effdate on 100% of rows (same, zero gap) across all comparisons; this is the end/validity marker paired with effdate, not an independent event - it's the validity_end counterpart.",
+      "institution.effdate": "Effective date is the start of a validity period and a genuine event (the step of a status/record becoming effective); kept as event since its paired end date (endefymd) is set aside.",
+      "institution.repdte": "Report date is a distinct recurring business step (reporting date), consistent with its own timing relative to other dates; not merely a system timestamp.",
+      "quarterly_financials.repdte": "Reporting date for the quarterly financial record, a real recurring business event with no comparative dates suggesting otherwise.",
+      "structure_event.effdate": "Effective date of the structural change, consistently earlier than procdate (97%), fitting the actual occurrence of the business step.",
+      "structure_event.procdate": "Processing date consistently comes after effdate by a median of 17 days, indicating it is when the record was processed/entered into the system rather than when the business step actually happened; effdate already carries the event."
+    },
+    "ignored": [],
+    "error": null,
+    "called": true
+  },
+  "links": {
+    "found": 4,
+    "candidates": 10,
+    "kept": [
+      {
+        "child_table": "bank_failure",
+        "child_column": "cert",
+        "parent_table": "institution",
+        "parent_column": "cert",
+        "reason": "Name match and full coverage; cert is the standard institution identifier used across these banking regulatory tables."
+      },
+      {
+        "child_table": "branch",
+        "child_column": "cert",
+        "parent_table": "institution",
+        "parent_column": "cert",
+        "reason": "Name match and full coverage; branch belongs to an institution identified by cert."
+      },
+      {
+        "child_table": "branch",
+        "child_column": "fi_uninum",
+        "parent_table": "branch",
+        "parent_column": "uninum",
+        "reason": "Name match (fi_uninum references uninum) and full coverage; likely a self-reference to a head-office/financial-institution branch record."
+      },
+      {
+        "child_table": "quarterly_financials",
+        "child_column": "cert",
+        "parent_table": "institution",
+        "parent_column": "cert",
+        "reason": "Name match and near-full coverage; quarterly financials are reported per institution identified by cert."
+      }
+    ],
+    "rejected": [],
+    "added": [],
+    "declined": [
+      {
+        "child_table": "bank_failure",
+        "child_column": "failyr",
+        "parent_table": "bank_failure",
+        "parent_column": "failure_id",
+        "reason": "failyr is a year value (a measure/attribute), not an identifier; containment in failure_id or complaint_id ranges is coincidental given small_int-like year values."
+      },
+      {
+        "child_table": "bank_failure",
+        "child_column": "failyr",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "Same reasoning: failyr is a calendar year, not a reference to complaint_id; coincidental overlap of value ranges, many_parents flag confirms ambiguity."
+      },
+      {
+        "child_table": "branch",
+        "child_column": "offnum",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "offnum looks like an office number/count attribute of a branch, not a reference to a complaint; uses_few_parent_keys and no plausible business relationship between branch and individual complaints."
+      },
+      {
+        "child_table": "branch",
+        "child_column": "servtype",
+        "parent_table": "bank_failure",
+        "parent_column": "failure_id",
+        "reason": "servtype is a service-type code (small set of categories), not an identifier referencing bank_failure; many_parents and uses_few_parent_keys indicate coincidental containment."
+      },
+      {
+        "child_table": "branch",
+        "child_column": "servtype",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "Same coincidental containment; servtype is a categorical code, not a complaint reference."
+      },
+      {
+        "child_table": "institution",
+        "child_column": "changec1",
+        "parent_table": "bank_failure",
+        "parent_column": "failure_id",
+        "reason": "changec1 is a change-code attribute (small categorical code) on institution, not an identifier referencing bank_failure; coincidental containment."
+      },
+      {
+        "child_table": "institution",
+        "child_column": "changec1",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "Same reasoning; changec1 is a code, not a complaint reference."
+      },
+      {
+        "child_table": "institution",
+        "child_column": "offdom",
+        "parent_table": "bank_failure",
+        "parent_column": "failure_id",
+        "reason": "offdom (likely count of domestic offices) is a measure/count, not an identifier; coincidental containment despite high coverage."
+      },
+      {
+        "child_table": "institution",
+        "child_column": "offdom",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "offdom is a count attribute of institution, not a reference to individual complaints; uses_few_parent_keys confirms coincidence."
+      },
+      {
+        "child_table": "institution",
+        "child_column": "offices",
+        "parent_table": "bank_failure",
+        "parent_column": "failure_id",
+        "reason": "offices is a count of offices (a measure), not an identifier referencing bank_failure; coincidental containment."
+      },
+      {
+        "child_table": "institution",
+        "child_column": "offices",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "offices is a count attribute, not a complaint reference; coincidental containment."
+      },
+      {
+        "child_table": "quarterly_financials",
+        "child_column": "offdom",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "offdom is a domestic-office count measure in quarterly_financials, not an identifier referencing complaints; uses_few_parent_keys confirms coincidence."
+      },
+      {
+        "child_table": "structure_event",
+        "child_column": "cert",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "cert in structure_event almost certainly references institution.cert (the certificate number of the institution involved in the structural event), not consumer_complaint; coincidental numeric overlap, no business relationship between structural bank events and individual complaints."
+      },
+      {
+        "child_table": "structure_event",
+        "child_column": "changecode",
+        "parent_table": "bank_failure",
+        "parent_column": "failure_id",
+        "reason": "changecode is a small categorical code describing the type of structural change, not an identifier referencing bank_failure; coincidental containment."
+      },
+      {
+        "child_table": "structure_event",
+        "child_column": "changecode",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "Same reasoning; changecode is a categorical code, not a complaint reference."
+      },
+      {
+        "child_table": "structure_event",
+        "child_column": "off_num",
+        "parent_table": "consumer_complaint",
+        "parent_column": "complaint_id",
+        "reason": "off_num appears to be an office-number attribute of the structural event (akin to branch.offnum), not a reference to individual complaints; coincidental containment."
+      }
+    ],
+    "ignored": [
+      {
+        "item": {
+          "child_table": "structure_event",
+          "child_column": "cert",
+          "parent_table": "institution",
+          "parent_column": "cert",
+          "decision": "add",
+          "reason": "cert strongly resembles institution.cert naming and semantics; structure_event records structural changes to institutions identified by cert, matching the institution business object even though this exact parent wasn't listed among candidates for comparison here."
+        },
+        "why": "not a listed found link or candidate"
+      }
+    ],
+    "error": null,
+    "called": true
+  },
+  "meaning": {
+    "called": true,
+    "batches": 1,
+    "tables": [
+      {
+        "table": "bank_failure",
+        "role": "event_record",
+        "reason": "Row number key (failure_id), never referenced by other tables, records a failure/resolution event about an institution identified by cert. faildate and resdate are declared business dates (resolution date is later or same as failure date), so these are two steps in the life of an institution.",
+        "dates": [
+          {
+            "column": "faildate",
+            "role": "business"
+          },
+          {
+            "column": "resdate",
+            "role": "business"
+          }
+        ],
+        "activity_column": "restype",
+        "id_columns": [
+          "cert"
+        ],
+        "entity_columns": []
+      },
+      {
+        "table": "branch",
+        "role": "entity",
+        "reason": "uninum is a declared key identifying a physical branch/office with its own identity (address, lat/long, service type etc.) that is referenced by other branch rows (fi_uninum) and whose establishment/acquisition dates are steps in its life.",
+        "dates": [
+          {
+            "column": "estymd",
+            "role": "business"
+          },
+          {
+            "column": "acqdate",
+            "role": "business"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": [
+          "cert",
+          "fi_uninum"
+        ]
+      },
+      {
+        "table": "consumer_complaint",
+        "role": "event_record",
+        "reason": "Row number key (complaint_id), never referenced elsewhere, records a complaint event with received/sent dates and a response outcome; company is the entity the complaint concerns though not a foreign key to another table here.",
+        "dates": [
+          {
+            "column": "date_received",
+            "role": "business"
+          },
+          {
+            "column": "date_sent_to_company",
+            "role": "business"
+          }
+        ],
+        "activity_column": "company_response_to_consumer",
+        "id_columns": [],
+        "entity_columns": [],
+        "noise": []
+      },
+      {
+        "table": "institution",
+        "role": "entity",
+        "reason": "cert is the declared key, referenced by bank_failure, branch and quarterly_financials; it identifies a bank/institution tracked over time, with establishment, insurance, effective and report dates representing steps in the institution's life. active/inactive and asset figures are current state, not step names.",
+        "dates": [
+          {
+            "column": "estymd",
+            "role": "business"
+          },
+          {
+            "column": "insdate",
+            "role": "business"
+          },
+          {
+            "column": "effdate",
+            "role": "business"
+          },
+          {
+            "column": "repdte",
+            "role": "business"
+          },
+          {
+            "column": "endefymd",
+            "role": "validity_end"
+          }
+        ],
+        "activity_column": "none",
+        "entity_columns": [],
+        "id_columns": []
+      },
+      {
+        "table": "quarterly_financials",
+        "role": "versioned",
+        "reason": "cert+repdte is the declared composite key: repeated cert values each with a different repdte and a full set of financial attributes measured as of that reporting date - these are periodic versions/snapshots of the institution's financial state, not one-off events.",
+        "dates": [
+          {
+            "column": "repdte",
+            "role": "business"
+          }
+        ],
+        "activity_column": "none",
+        "version": {
+          "key": "cert",
+          "version": "repdte"
+        },
+        "id_columns": [
+          "cert"
+        ],
+        "entity_columns": []
+      },
+      {
+        "table": "structure_event",
+        "role": "event_record",
+        "reason": "event_id is a unique row identifier never referenced elsewhere; each row records a structural change (branch opening/closing/merger etc.) about institutions/branches identified by cert, uninum, fi_uninum, acq_uninum, out_uninum, with effdate as the business date the change took effect and procdate as the system processing date.",
+        "dates": [
+          {
+            "column": "effdate",
+            "role": "business"
+          },
+          {
+            "column": "procdate",
+            "role": "system"
+          }
+        ],
+        "activity_column": "changecode_desc",
+        "id_columns": [
+          "cert",
+          "uninum",
+          "fi_uninum",
+          "acq_uninum",
+          "out_uninum"
+        ],
+        "entity_columns": []
+      }
+    ],
+    "errors": []
+  }
+}

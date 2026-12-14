@@ -1,0 +1,340 @@
+@prefix : <https://ascend.example/banking/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ascend.example/banking/ontology> a owl:Ontology ; rdfs:label "Banking operations ontology" .
+
+:InsuredInstitution a owl:Class ;
+  rdfs:label "Insured Institution" ;
+  rdfs:comment "An FDIC-insured bank or savings institution, active or inactive, with latest reported totals." .
+
+:Branch a owl:Class ;
+  rdfs:label "Branch" ;
+  rdfs:comment "A branch or office location operated by an insured institution, including main offices." .
+
+:QuarterlyFinancialReport a owl:Class ;
+  rdfs:label "Quarterly Financial Report" ;
+  rdfs:comment "Quarterly Call Report financials of an institution: balance sheet, earnings, asset quality, capital ratios." .
+
+:StructureEvent a owl:Class ;
+  rdfs:label "Structure Event" ;
+  rdfs:comment "A structural change such as branch opening, closing, relocation, sale, merger or failure." .
+
+:BankFailure a owl:Class ;
+  rdfs:label "Bank Failure" ;
+  rdfs:comment "Failure or assistance transaction of an insured institution, with resolution type and Deposit Insurance Fund cost." .
+
+:ConsumerComplaint a owl:Class ;
+  rdfs:label "Consumer Complaint" ;
+  rdfs:comment "A consumer complaint about a financial product sent to a company for response via CFPB." .
+
+:FinancialCompany a owl:Class ;
+  rdfs:label "Financial Company" ;
+  rdfs:comment "A company named in consumer complaints; may or may not be an insured institution." .
+
+:HoldingCompany a owl:Class ;
+  rdfs:label "Holding Company" ;
+  rdfs:comment "Regulatory top holding company that controls one or more insured institutions." .
+
+:State a owl:Class ;
+  rdfs:label "State" ;
+  rdfs:comment "US state or territory identified by postal abbreviation, locating institutions, branches and complaints." .
+
+:Regulator a owl:Class ;
+  rdfs:label "Regulator" ;
+  rdfs:comment "A supervisory agency such as the Federal Reserve, FDIC, OCC or CFPB." .
+
+:SupervisoryDocument a owl:Class ;
+  rdfs:label "Supervisory Document" ;
+  rdfs:comment "A published supervisory publication issued by one or more regulators." .
+
+:SupervisoryGuidance a owl:Class ;
+  rdfs:label "Supervisory Guidance" ;
+  rdfs:comment "A supervisory document setting sound risk management principles, e.g. SR 11-7 or third-party guidance." .
+
+:RiskReport a owl:Class ;
+  rdfs:label "Risk Report" ;
+  rdfs:comment "A periodic supervisory document assessing financial system condition and emerging risks." .
+
+:FailureReview a owl:Class ;
+  rdfs:label "Failure Review" ;
+  rdfs:comment "A supervisory document analyzing why a specific bank failed and lessons for supervision." .
+
+:SupervisoryExpectation a owl:Class ;
+  rdfs:label "Supervisory Expectation" ;
+  rdfs:comment "A specific expectation on banks stated in a supervisory document, e.g. test contingency funding." .
+
+:RiskArea a owl:Class ;
+  rdfs:label "Risk Area" ;
+  rdfs:comment "A risk category such as liquidity, interest rate, credit, model, third-party, fraud or cyber." .
+
+:operatesBranch a owl:ObjectProperty ;
+  rdfs:label "operates branch" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range :Branch ;
+  rdfs:comment "Institution operating the branch, via branch cert." .
+
+:hasQuarterlyReport a owl:ObjectProperty ;
+  rdfs:label "has quarterly report" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range :QuarterlyFinancialReport ;
+  rdfs:comment "Call Report filed by the institution, via cert." .
+
+:undergoesStructureEvent a owl:ObjectProperty ;
+  rdfs:label "undergoes structure event" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range :StructureEvent ;
+  rdfs:comment "Structure change affecting the institution, via cert." .
+
+:affectsBranch a owl:ObjectProperty ;
+  rdfs:label "affects branch" ;
+  rdfs:domain :StructureEvent ;
+  rdfs:range :Branch ;
+  rdfs:comment "Branch acquired or affected by the event, via acq_uninum." .
+
+:experiencedFailure a owl:ObjectProperty ;
+  rdfs:label "experienced failure" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range :BankFailure ;
+  rdfs:comment "Failure or assistance transaction of the institution, via cert." .
+
+:controlledBy a owl:ObjectProperty ;
+  rdfs:label "controlled by" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range :HoldingCompany ;
+  rdfs:comment "Top holding company controlling the institution." .
+
+:locatedInState a owl:ObjectProperty ;
+  rdfs:label "located in state" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range :State ;
+  rdfs:comment "State of the institution headquarters." .
+
+:branchInState a owl:ObjectProperty ;
+  rdfs:label "branch in state" ;
+  rdfs:domain :Branch ;
+  rdfs:range :State ;
+  rdfs:comment "State where the branch is located." .
+
+:filedFromState a owl:ObjectProperty ;
+  rdfs:label "filed from state" ;
+  rdfs:domain :ConsumerComplaint ;
+  rdfs:range :State ;
+  rdfs:comment "State of the complaining consumer." .
+
+:concernsCompany a owl:ObjectProperty ;
+  rdfs:label "concerns company" ;
+  rdfs:domain :ConsumerComplaint ;
+  rdfs:range :FinancialCompany ;
+  rdfs:comment "Company the complaint was sent to." .
+
+:correspondsToInstitution a owl:ObjectProperty ;
+  rdfs:label "corresponds to institution" ;
+  rdfs:domain :FinancialCompany ;
+  rdfs:range :InsuredInstitution ;
+  rdfs:comment "Insured institution matching the complaint company, where one exists." .
+
+:supervisedBy a owl:ObjectProperty ;
+  rdfs:label "supervised by" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range :Regulator ;
+  rdfs:comment "Primary federal regulator of the institution." .
+
+:issuedBy a owl:ObjectProperty ;
+  rdfs:label "issued by" ;
+  rdfs:domain :SupervisoryDocument ;
+  rdfs:range :Regulator ;
+  rdfs:comment "Agency or agencies publishing the document." .
+
+:statesExpectation a owl:ObjectProperty ;
+  rdfs:label "states expectation" ;
+  rdfs:domain :SupervisoryDocument ;
+  rdfs:range :SupervisoryExpectation ;
+  rdfs:comment "Expectation on banks stated in the document." .
+
+:addressesRisk a owl:ObjectProperty ;
+  rdfs:label "addresses risk" ;
+  rdfs:domain :SupervisoryExpectation ;
+  rdfs:range :RiskArea ;
+  rdfs:comment "Risk area the expectation targets." .
+
+:reviewsFailure a owl:ObjectProperty ;
+  rdfs:label "reviews failure" ;
+  rdfs:domain :FailureReview ;
+  rdfs:range :BankFailure ;
+  rdfs:comment "Failure analyzed by the review, e.g. Silicon Valley Bank." .
+
+:appliesTo a owl:ObjectProperty ;
+  rdfs:label "applies to" ;
+  rdfs:domain :SupervisoryExpectation ;
+  rdfs:range :InsuredInstitution ;
+  rdfs:comment "Institutions expected to meet the expectation." .
+
+:certNumber a owl:DatatypeProperty ;
+  rdfs:label "has FDIC certificate" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range xsd:integer ;
+  rdfs:comment "FDIC certificate number uniquely identifying the institution." .
+
+:institutionName a owl:DatatypeProperty ;
+  rdfs:label "has name" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Legal name of the institution." .
+
+:totalAssets a owl:DatatypeProperty ;
+  rdfs:label "has total assets" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range xsd:decimal ;
+  rdfs:comment "Latest total assets in thousands of dollars." .
+
+:isActive a owl:DatatypeProperty ;
+  rdfs:label "is active" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range xsd:boolean ;
+  rdfs:comment "Whether the institution is currently active." .
+
+:charterClass a owl:DatatypeProperty ;
+  rdfs:label "has charter class" ;
+  rdfs:domain :InsuredInstitution ;
+  rdfs:range xsd:string ;
+  rdfs:comment "FDIC bank class code, e.g. N, SM, NM, SB." .
+
+:branchUniqueNumber a owl:DatatypeProperty ;
+  rdfs:label "has branch number" ;
+  rdfs:domain :Branch ;
+  rdfs:range xsd:integer ;
+  rdfs:comment "FDIC unique number of the office." .
+
+:isMainOffice a owl:DatatypeProperty ;
+  rdfs:label "is main office" ;
+  rdfs:domain :Branch ;
+  rdfs:range xsd:boolean ;
+  rdfs:comment "Whether the office is the institution's main office." .
+
+:establishedDate a owl:DatatypeProperty ;
+  rdfs:label "established on" ;
+  rdfs:domain :Branch ;
+  rdfs:range xsd:date ;
+  rdfs:comment "Date the branch was established." .
+
+:reportDate a owl:DatatypeProperty ;
+  rdfs:label "reported on" ;
+  rdfs:domain :QuarterlyFinancialReport ;
+  rdfs:range xsd:date ;
+  rdfs:comment "Quarter-end report date." .
+
+:returnOnAssets a owl:DatatypeProperty ;
+  rdfs:label "has return on assets" ;
+  rdfs:domain :QuarterlyFinancialReport ;
+  rdfs:range xsd:decimal ;
+  rdfs:comment "Annualized return on assets in percent." .
+
+:uninsuredDeposits a owl:DatatypeProperty ;
+  rdfs:label "has uninsured deposits" ;
+  rdfs:domain :QuarterlyFinancialReport ;
+  rdfs:range xsd:decimal ;
+  rdfs:comment "Estimated uninsured deposits in thousands of dollars." .
+
+:tier1LeverageRatio a owl:DatatypeProperty ;
+  rdfs:label "has tier 1 leverage ratio" ;
+  rdfs:domain :QuarterlyFinancialReport ;
+  rdfs:range xsd:decimal ;
+  rdfs:comment "Tier 1 leverage capital ratio in percent." .
+
+:changeType a owl:DatatypeProperty ;
+  rdfs:label "has change type" ;
+  rdfs:domain :StructureEvent ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Description of change, e.g. branch opening or merger." .
+
+:effectiveDate a owl:DatatypeProperty ;
+  rdfs:label "effective on" ;
+  rdfs:domain :StructureEvent ;
+  rdfs:range xsd:date ;
+  rdfs:comment "Date the structure change took effect." .
+
+:failureDate a owl:DatatypeProperty ;
+  rdfs:label "failed on" ;
+  rdfs:domain :BankFailure ;
+  rdfs:range xsd:date ;
+  rdfs:comment "Date the institution failed or received assistance." .
+
+:resolutionType a owl:DatatypeProperty ;
+  rdfs:label "resolved by" ;
+  rdfs:domain :BankFailure ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Resolution type, e.g. failure or assistance." .
+
+:estimatedLoss a owl:DatatypeProperty ;
+  rdfs:label "has estimated loss" ;
+  rdfs:domain :BankFailure ;
+  rdfs:range xsd:decimal ;
+  rdfs:comment "Estimated Deposit Insurance Fund loss in thousands of dollars." .
+
+:acquirerName a owl:DatatypeProperty ;
+  rdfs:label "acquired by" ;
+  rdfs:domain :BankFailure ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Name of the acquiring bidder institution." .
+
+:product a owl:DatatypeProperty ;
+  rdfs:label "concerns product" ;
+  rdfs:domain :ConsumerComplaint ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Financial product the complaint concerns." .
+
+:issue a owl:DatatypeProperty ;
+  rdfs:label "raises issue" ;
+  rdfs:domain :ConsumerComplaint ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Issue the consumer reported." .
+
+:dateReceived a owl:DatatypeProperty ;
+  rdfs:label "received on" ;
+  rdfs:domain :ConsumerComplaint ;
+  rdfs:range xsd:date ;
+  rdfs:comment "Date CFPB received the complaint." .
+
+:timelyResponse a owl:DatatypeProperty ;
+  rdfs:label "answered timely" ;
+  rdfs:domain :ConsumerComplaint ;
+  rdfs:range xsd:boolean ;
+  rdfs:comment "Whether the company responded on time." .
+
+:companyName a owl:DatatypeProperty ;
+  rdfs:label "has name" ;
+  rdfs:domain :FinancialCompany ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Company name as reported in complaints." .
+
+:stateCode a owl:DatatypeProperty ;
+  rdfs:label "has postal code" ;
+  rdfs:domain :State ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Two-letter postal abbreviation." .
+
+:documentTitle a owl:DatatypeProperty ;
+  rdfs:label "has title" ;
+  rdfs:domain :SupervisoryDocument ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Title of the supervisory document." .
+
+:publicationDate a owl:DatatypeProperty ;
+  rdfs:label "published on" ;
+  rdfs:domain :SupervisoryDocument ;
+  rdfs:range xsd:date ;
+  rdfs:comment "Date the document was published." .
+
+:expectationText a owl:DatatypeProperty ;
+  rdfs:label "has text" ;
+  rdfs:domain :SupervisoryExpectation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Wording of the expectation on banks." .
+
+:regulatorName a owl:DatatypeProperty ;
+  rdfs:label "has name" ;
+  rdfs:domain :Regulator ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Name of the agency." .

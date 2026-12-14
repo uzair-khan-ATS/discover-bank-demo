@@ -1,0 +1,2344 @@
+{
+  "schema_definition": {
+    "ddl": "CREATE TABLE public.bank_failure (failure_id BIGINT NOT NULL, fin TEXT, cert BIGINT, name TEXT, city TEXT, pstalp TEXT, faildate DATE, failyr INT, resdate DATE, restype TEXT, restype1 TEXT, chclass1 TEXT, qbfasset DOUBLE, qbfdep DOUBLE, cost DOUBLE, uninsdep DOUBLE, bidname TEXT, bidcity TEXT, bidstate TEXT, savr TEXT, fund TEXT, CONSTRAINT bank_failure_pkey PRIMARY KEY (failure_id));\nCREATE TABLE public.branch (uninum BIGINT NOT NULL, cert BIGINT, name TEXT, offname TEXT, offnum INT, mainoff INT, servtype INT, servtype_desc TEXT, address TEXT, city TEXT, stalp TEXT, zip TEXT, county TEXT, stcnty TEXT, latitude DOUBLE, longitude DOUBLE, estymd DATE, acqdate DATE, cbsa TEXT, cbsa_metro_name TEXT, bkclass TEXT, fi_uninum BIGINT, CONSTRAINT branch_pkey PRIMARY KEY (uninum));\nCREATE TABLE public.consumer_complaint (complaint_id BIGINT NOT NULL, date_received DATE, product TEXT, sub_product TEXT, issue TEXT, sub_issue TEXT, company TEXT, state TEXT, zip_code TEXT, submitted_via TEXT, date_sent_to_company DATE, company_response_to_consumer TEXT, timely_response TEXT, company_public_response TEXT, tags TEXT, consumer_consent_provided TEXT, consumer_disputed TEXT, consumer_complaint_narrative TEXT, CONSTRAINT consumer_complaint_pkey PRIMARY KEY (complaint_id));\nCREATE TABLE public.institution (cert BIGINT NOT NULL, name TEXT, city TEXT, stalp TEXT, stname TEXT, zip TEXT, county TEXT, address TEXT, latitude DOUBLE, longitude DOUBLE, bkclass TEXT, charter TEXT, chrtagnt TEXT, regagnt TEXT, fed_rssd TEXT, rssdhcr TEXT, namehcr TEXT, stalphcr TEXT, estymd DATE, insdate DATE, endefymd DATE, effdate DATE, active INT, inactive INT, asset DOUBLE, dep DOUBLE, depdom DOUBLE, eq DOUBLE, netinc DOUBLE, roa DOUBLE, roe DOUBLE, offices INT, offdom INT, specgrpn TEXT, webaddr TEXT, cbsa TEXT, cfpbflag INT, mdi_status_desc TEXT, lei TEXT, repdte DATE, changec1 INT, CONSTRAINT institution_pkey PRIMARY KEY (cert));\nCREATE TABLE public.quarterly_financials (cert BIGINT NOT NULL, repdte DATE NOT NULL, name TEXT, stalp TEXT, asset DOUBLE, dep DOUBLE, depdom DOUBLE, depins DOUBLE, depunins DOUBLE, coredep DOUBLE, eq DOUBLE, netinc DOUBLE, roa DOUBLE, roe DOUBLE, nimy DOUBLE, lnlsnet DOUBLE, lnlsdepr DOUBLE, nclnlsr DOUBLE, ntlnlsr DOUBLE, elnatry DOUBLE, sc DOUBLE, rbc1aaj DOUBLE, numemp DOUBLE, offdom INT, CONSTRAINT quarterly_financials_pkey PRIMARY KEY (cert, repdte));\nCREATE TABLE public.structure_event (event_id TEXT NOT NULL, transnum BIGINT, cert BIGINT, instname TEXT, uninum BIGINT, fi_uninum BIGINT, org_role_cde TEXT, changecode INT, changecode_desc TEXT, effdate DATE, procdate DATE, acq_uninum BIGINT, out_uninum BIGINT, off_num INT, off_name TEXT, off_pcity TEXT, off_pstalp TEXT, off_cntyname TEXT, off_latitude DOUBLE, off_longitude DOUBLE, off_servtype_desc TEXT, class_type_desc TEXT, relocate_flag INT, CONSTRAINT structure_event_pkey PRIMARY KEY (event_id));",
+    "source": "user_provided"
+  },
+  "rule_set": {
+    "rules": [
+      {
+        "id": "1",
+        "text": "A branch's lifecycle starts with its establishment date (branch.estymd) being recorded.",
+        "expression": null,
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.estymd"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": null,
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py",
+            "pm4py"
+          ],
+          "support": 0.9886,
+          "confidence": 0.9886,
+          "violations": null,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "2",
+        "text": "Every branch has an establishment date (branch.estymd) recorded.",
+        "expression": "\"estymd\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.estymd"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 1.0,
+          "confidence": 0.9557,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "3",
+        "text": "A branch's CBSA code determines its CBSA metro area name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM \"branch\" b1 JOIN \"branch\" b2 ON b1.\"cbsa\" = b2.\"cbsa\" WHERE b1.\"cbsa_metro_name\" <> b2.\"cbsa_metro_name\")",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.cbsa",
+            "branch.cbsa_metro_name"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "4",
+        "text": "A branch's state-county code (stcnty) determines its state abbreviation (stalp).",
+        "expression": "NOT EXISTS (SELECT 1 FROM \"branch\" b1 JOIN \"branch\" b2 ON b1.\"stcnty\" = b2.\"stcnty\" WHERE b1.\"stalp\" <> b2.\"stalp\")",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.stcnty",
+            "branch.stalp"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "5",
+        "text": "A branch's state-county code (stcnty) determines its county name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM \"branch\" b1 JOIN \"branch\" b2 ON b1.\"stcnty\" = b2.\"stcnty\" WHERE b1.\"county\" <> b2.\"county\")",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.stcnty",
+            "branch.county"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "6",
+        "text": "A branch's state-county code (stcnty) determines its CBSA code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM \"branch\" b1 JOIN \"branch\" b2 ON b1.\"stcnty\" = b2.\"stcnty\" WHERE b1.\"cbsa\" <> b2.\"cbsa\")",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.stcnty",
+            "branch.cbsa"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "7",
+        "text": "A branch's zip code determines its state abbreviation.",
+        "expression": "NOT EXISTS (SELECT 1 FROM \"branch\" b1 JOIN \"branch\" b2 ON b1.\"zip\" = b2.\"zip\" WHERE b1.\"stalp\" <> b2.\"stalp\")",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.zip",
+            "branch.stalp"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9999,
+          "confidence": 1.0,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "8",
+        "text": "A branch's service type description determines whether it is a main office.",
+        "expression": "NOT EXISTS (SELECT 1 FROM \"branch\" b1 JOIN \"branch\" b2 ON b1.\"servtype_desc\" = b2.\"servtype_desc\" WHERE b1.\"mainoff\" <> b2.\"mainoff\")",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.servtype_desc",
+            "branch.mainoff"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "9",
+        "text": "A branch's office number determines whether it is a main office.",
+        "expression": "NOT EXISTS (SELECT 1 FROM \"branch\" b1 JOIN \"branch\" b2 ON b1.\"offnum\" = b2.\"offnum\" WHERE b1.\"mainoff\" <> b2.\"mainoff\")",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.offnum",
+            "branch.mainoff"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "10",
+        "text": "A branch's office name determines whether it is a main office.",
+        "expression": "NOT EXISTS (SELECT \"offname\" FROM \"branch\" WHERE \"offname\" IS NOT NULL GROUP BY \"offname\" HAVING COUNT(DISTINCT \"mainoff\") > 1)",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.offname",
+            "branch.mainoff"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "11",
+        "text": "Each branch's bank charter class is determined by its FDIC certificate number.",
+        "expression": "NOT EXISTS (SELECT 1 FROM branch b1 JOIN branch b2 ON b1.cert = b2.cert WHERE b1.bkclass IS DISTINCT FROM b2.bkclass)",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.cert",
+            "branch.bkclass"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "12",
+        "text": "A branch's service type description is determined by whether it is a main office and its service type code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM branch b1 JOIN branch b2 ON b1.mainoff = b2.mainoff AND b1.servtype = b2.servtype WHERE b1.servtype_desc IS DISTINCT FROM b2.servtype_desc)",
+        "scope": {
+          "tables": [
+            "branch"
+          ],
+          "columns": [
+            "branch.mainoff",
+            "branch.servtype",
+            "branch.servtype_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "13",
+        "text": "An institution's established date (estymd) happens before or at its insured date (insdate).",
+        "expression": "\"insdate\" IS NULL OR \"estymd\" IS NULL OR CAST(\"estymd\" AS TIMESTAMP) <= CAST(\"insdate\" AS TIMESTAMP)",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.estymd",
+            "institution.insdate"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py",
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "14",
+        "text": "An institution's insured date happens before the acquisition date of its branches.",
+        "expression": "NOT EXISTS (SELECT 1 FROM institution i JOIN branch br ON i.cert=br.cert WHERE CAST(i.\"insdate\" AS TIMESTAMP) > CAST(br.\"acqdate\" AS TIMESTAMP))",
+        "scope": {
+          "tables": [
+            "institution",
+            "branch"
+          ],
+          "columns": [
+            "institution.insdate",
+            "branch.acqdate"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 0.998,
+          "confidence": 0.9867,
+          "violations": 90,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "15",
+        "text": "An institution's insured date happens before its quarterly financial reporting date.",
+        "expression": "NOT EXISTS (SELECT 1 FROM \"institution\" ta JOIN \"quarterly_financials\" tb ON ta.\"cert\" = tb.\"cert\" WHERE TRY_CAST(ta.\"insdate\" AS TIMESTAMP) IS NOT NULL AND TRY_CAST(tb.\"repdte\" AS TIMESTAMP) IS NOT NULL AND TRY_CAST(tb.\"repdte\" AS TIMESTAMP) < TRY_CAST(ta.\"insdate\" AS TIMESTAMP))",
+        "scope": {
+          "tables": [
+            "institution",
+            "quarterly_financials"
+          ],
+          "columns": [
+            "institution.insdate",
+            "quarterly_financials.repdte"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 0.9998,
+          "violations": 5,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "16",
+        "text": "A quarterly financial reporting date happens before or at the institution's reporting date.",
+        "expression": "NOT EXISTS (SELECT 1 FROM institution i JOIN quarterly_financials q ON i.cert=q.cert WHERE CAST(q.\"repdte\" AS TIMESTAMP) > CAST(i.\"repdte\" AS TIMESTAMP))",
+        "scope": {
+          "tables": [
+            "quarterly_financials",
+            "institution"
+          ],
+          "columns": [
+            "quarterly_financials.repdte",
+            "institution.repdte"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "pm4py",
+          "found_by": [
+            "pm4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "17",
+        "text": "Every institution has an established date (estymd).",
+        "expression": "\"estymd\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.estymd"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "18",
+        "text": "Most institutions have an insured date (insdate).",
+        "expression": "\"insdate\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.insdate"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 0.9941,
+          "confidence": 0.9941,
+          "violations": 164,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "19",
+        "text": "Every institution has an effective date (effdate).",
+        "expression": "\"effdate\" IS NOT NULL",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.effdate"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "declare4py",
+          "found_by": [
+            "declare4py"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "20",
+        "text": "An institution's domestic deposits (depdom) equal its total deposits (dep).",
+        "expression": "\"depdom\" IS NULL OR \"dep\" IS NULL OR \"depdom\" = \"dep\"",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.depdom",
+            "institution.dep"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9919,
+          "confidence": 0.9999,
+          "violations": 225,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "21",
+        "text": "An institution's inactive flag is the exact inverse of its active flag.",
+        "expression": "(\"active\" IS NULL AND \"inactive\" IS NULL) OR (\"active\" = 1 AND \"inactive\" = 0) OR (\"active\" = 0 AND \"inactive\" = 1)",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.inactive",
+            "institution.active"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "22",
+        "text": "An institution's effective date (effdate) determines its end-of-federal-deposit-insurance date (endefymd), and vice versa.",
+        "expression": "NOT EXISTS (SELECT \"effdate\" FROM \"institution\" WHERE \"effdate\" IS NOT NULL GROUP BY \"effdate\" HAVING COUNT(DISTINCT \"endefymd\") > 1)",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.effdate",
+            "institution.endefymd"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9834,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "23",
+        "text": "An institution's holding company name (namehcr) determines its holding company RSSD ID (rssdhcr), and vice versa.",
+        "expression": "NOT EXISTS (SELECT \"namehcr\" FROM \"institution\" WHERE \"namehcr\" IS NOT NULL GROUP BY \"namehcr\" HAVING COUNT(DISTINCT \"rssdhcr\") > 1)",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.namehcr",
+            "institution.rssdhcr"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9401,
+          "confidence": 0.9619,
+          "violations": 488,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "24",
+        "text": "An institution's zip code determines its city, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM institution i1 JOIN institution i2 ON i1.\"zip\" = i2.\"zip\" WHERE i1.\"city\" <> i2.\"city\")",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.zip",
+            "institution.city"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9555,
+          "confidence": 0.9716,
+          "violations": 559,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "25",
+        "text": "An institution's zip code determines its state name.",
+        "expression": "NOT EXISTS (SELECT 1 FROM institution i1 JOIN institution i2 ON i1.\"zip\" = i2.\"zip\" WHERE i1.\"stname\" <> i2.\"stname\")",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.zip",
+            "institution.stname"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9999,
+          "confidence": 0.9999,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "26",
+        "text": "An institution's zip code determines its CBSA (metro area).",
+        "expression": "NOT EXISTS (SELECT 1 FROM institution i1 JOIN institution i2 ON i1.\"zip\" = i2.\"zip\" WHERE i1.\"cbsa\" <> i2.\"cbsa\")",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.zip",
+            "institution.cbsa"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9982,
+          "confidence": 0.998,
+          "violations": 23,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "27",
+        "text": "An institution's state name determines its state abbreviation, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM institution i1 JOIN institution i2 ON i1.\"stname\" = i2.\"stname\" WHERE i1.\"stalp\" <> i2.\"stalp\")",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.stname",
+            "institution.stalp"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "28",
+        "text": "Within a given state, an institution's charter type determines its regulatory agent for most institutions.",
+        "expression": "NOT EXISTS (SELECT 1 FROM institution i1 JOIN institution i2 ON i1.\"stalp\" = i2.\"stalp\" AND i1.\"charter\" = i2.\"charter\" WHERE i1.\"regagnt\" <> i2.\"regagnt\")",
+        "scope": {
+          "tables": [
+            "institution"
+          ],
+          "columns": [
+            "institution.stalp",
+            "institution.charter",
+            "institution.regagnt"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9927,
+          "confidence": 0.7366,
+          "violations": 54,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "29",
+        "text": "Each savr (receiver type) always has the same fund type.",
+        "expression": "NOT EXISTS (SELECT 1 FROM bank_failure a JOIN bank_failure b ON a.savr = b.savr WHERE a.fund <> b.fund)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.savr",
+            "bank_failure.fund"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "30",
+        "text": "Each acquiring bank city is in one state.",
+        "expression": "NOT EXISTS (SELECT \"bidcity\" FROM \"bank_failure\" WHERE \"bidcity\" IS NOT NULL GROUP BY \"bidcity\" HAVING COUNT(DISTINCT \"bidstate\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.bidcity",
+            "bank_failure.bidstate"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9186,
+          "confidence": 0.965,
+          "violations": 91,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "31",
+        "text": "Each acquiring bank is associated with one state.",
+        "expression": "NOT EXISTS (SELECT \"bidname\" FROM \"bank_failure\" WHERE \"bidname\" IS NOT NULL GROUP BY \"bidname\" HAVING COUNT(DISTINCT \"bidstate\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.bidname",
+            "bank_failure.bidstate"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9658,
+          "confidence": 0.9718,
+          "violations": 70,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "32",
+        "text": "Each detailed resolution type (restype1) maps to a single general resolution type (restype).",
+        "expression": "NOT EXISTS (SELECT 1 FROM bank_failure a JOIN bank_failure b ON a.restype1 = b.restype1 WHERE a.restype <> b.restype)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.restype1",
+            "bank_failure.restype"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9091,
+          "confidence": 0.9998,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "33",
+        "text": "The failure date determines the failure year.",
+        "expression": "\"failyr\" = EXTRACT(YEAR FROM CAST(\"faildate\" AS DATE))",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.faildate",
+            "bank_failure.failyr"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "row_predicate",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "34",
+        "text": "Each failed institution (cert) has a single FDIC insurance fund number (fin), and vice versa.",
+        "expression": "NOT EXISTS (SELECT \"cert\" FROM \"bank_failure\" WHERE \"cert\" IS NOT NULL GROUP BY \"cert\" HAVING COUNT(DISTINCT \"fin\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.cert",
+            "bank_failure.fin"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9883,
+          "confidence": 0.9891,
+          "violations": 42,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "35",
+        "text": "Each failed institution (cert) has a single name.",
+        "expression": "NOT EXISTS (SELECT \"cert\" FROM \"bank_failure\" WHERE \"cert\" IS NOT NULL GROUP BY \"cert\" HAVING COUNT(DISTINCT \"name\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.cert",
+            "bank_failure.name"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9911,
+          "confidence": 0.8774,
+          "violations": 32,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "36",
+        "text": "Each failed institution (cert) is located in one state.",
+        "expression": "NOT EXISTS (SELECT \"cert\" FROM \"bank_failure\" WHERE \"cert\" IS NOT NULL GROUP BY \"cert\" HAVING COUNT(DISTINCT \"pstalp\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.cert",
+            "bank_failure.pstalp"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9994,
+          "confidence": 0.8932,
+          "violations": 2,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "37",
+        "text": "Each failed institution (cert) is acquired by a single acquiring bank (bidname).",
+        "expression": "NOT EXISTS (SELECT \"cert\" FROM \"bank_failure\" WHERE \"cert\" IS NOT NULL GROUP BY \"cert\" HAVING COUNT(DISTINCT \"bidname\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.cert",
+            "bank_failure.bidname"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.988,
+          "confidence": 0.9896,
+          "violations": 43,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "38",
+        "text": "Each failed institution (cert) has its failure resolved by an acquirer in a single city (bidcity).",
+        "expression": "NOT EXISTS (SELECT \"cert\" FROM \"bank_failure\" WHERE \"cert\" IS NOT NULL GROUP BY \"cert\" HAVING COUNT(DISTINCT \"bidcity\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.cert",
+            "bank_failure.bidcity"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9914,
+          "confidence": 0.9925,
+          "violations": 31,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "39",
+        "text": "Each failed institution (cert) has its failure resolved by an acquirer in a single state (bidstate).",
+        "expression": "NOT EXISTS (SELECT \"cert\" FROM \"bank_failure\" WHERE \"cert\" IS NOT NULL GROUP BY \"cert\" HAVING COUNT(DISTINCT \"bidstate\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.cert",
+            "bank_failure.bidstate"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9964,
+          "confidence": 0.9968,
+          "violations": 13,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "40",
+        "text": "Each failed institution (cert) has a single receiver type (savr).",
+        "expression": "NOT EXISTS (SELECT \"cert\" FROM \"bank_failure\" WHERE \"cert\" IS NOT NULL GROUP BY \"cert\" HAVING COUNT(DISTINCT \"savr\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.cert",
+            "bank_failure.savr"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.99,
+          "confidence": 0.9913,
+          "violations": 36,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "41",
+        "text": "Each failed institution (cert) has a single fund type (fund).",
+        "expression": "NOT EXISTS (SELECT \"cert\" FROM \"bank_failure\" WHERE \"cert\" IS NOT NULL GROUP BY \"cert\" HAVING COUNT(DISTINCT \"fund\") > 1)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.cert",
+            "bank_failure.fund"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9964,
+          "confidence": 0.9968,
+          "violations": 13,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "42",
+        "text": "Each FDIC insurance fund number (fin) is associated with a single uninsured deposit amount.",
+        "expression": "NOT EXISTS (SELECT 1 FROM bank_failure a JOIN bank_failure b ON a.fin = b.fin WHERE a.uninsdep <> b.uninsdep)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.fin",
+            "bank_failure.uninsdep"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "43",
+        "text": "In bank_failure, the combination of failyr and chclass1 determines fund in nearly all cases.",
+        "expression": "NOT EXISTS (SELECT 1 FROM bank_failure b1 JOIN bank_failure b2 ON b1.failyr = b2.failyr AND b1.chclass1 = b2.chclass1 AND b1.fund <> b2.fund)",
+        "scope": {
+          "tables": [
+            "bank_failure"
+          ],
+          "columns": [
+            "bank_failure.failyr",
+            "bank_failure.chclass1",
+            "bank_failure.fund"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9707,
+          "confidence": 0.9956,
+          "violations": 8,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "44",
+        "text": "A consumer_complaint's zip_code determines its state.",
+        "expression": "NOT EXISTS (SELECT 1 FROM consumer_complaint c1 JOIN consumer_complaint c2 ON c1.zip_code = c2.zip_code AND c1.state <> c2.state)",
+        "scope": {
+          "tables": [
+            "consumer_complaint"
+          ],
+          "columns": [
+            "consumer_complaint.zip_code",
+            "consumer_complaint.state"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9982,
+          "confidence": 0.9689,
+          "violations": 26,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "45",
+        "text": "A complaint's issue determines its sub_product.",
+        "expression": "NOT EXISTS (SELECT 1 FROM consumer_complaint a JOIN consumer_complaint b ON a.issue = b.issue WHERE a.sub_product <> b.sub_product)",
+        "scope": {
+          "tables": [
+            "consumer_complaint"
+          ],
+          "columns": [
+            "consumer_complaint.issue",
+            "consumer_complaint.consumer_complaint_narrative",
+            "consumer_complaint.sub_product"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9992,
+          "confidence": 0.8367,
+          "violations": 74,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "46",
+        "text": "An institution identified by cert always reports the same state (stalp).",
+        "expression": "NOT EXISTS (SELECT 1 FROM quarterly_financials a JOIN quarterly_financials b ON a.cert = b.cert AND a.stalp <> b.stalp)",
+        "scope": {
+          "tables": [
+            "quarterly_financials"
+          ],
+          "columns": [
+            "quarterly_financials.cert",
+            "quarterly_financials.stalp"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9955,
+          "confidence": 0.9985,
+          "violations": 25,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "47",
+        "text": "Each office service type corresponds to exactly one organization role code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.off_servtype_desc = b.off_servtype_desc WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.off_servtype_desc",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "48",
+        "text": "All offices in a given county typically share the same organization role code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.off_cntyname = b.off_cntyname WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.off_cntyname",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9985,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "49",
+        "text": "Offices located in a given state typically share the same organization role code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.off_pstalp = b.off_pstalp WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.off_pstalp",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9985,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "50",
+        "text": "Each office city corresponds to exactly one organization role code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.off_pcity = b.off_pcity WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.off_pcity",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "51",
+        "text": "Each office name corresponds to exactly one organization role code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.off_name = b.off_name WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.off_name",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "52",
+        "text": "Each office number corresponds to exactly one organization role code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.off_num = b.off_num WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.off_num",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9999,
+          "confidence": 0.9971,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "53",
+        "text": "In a structure event, the outgoing institution (out_uninum) corresponds to exactly one acquiring institution (acq_uninum), and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.out_uninum = b.out_uninum WHERE a.acq_uninum <> b.acq_uninum)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.out_uninum",
+            "structure_event.acq_uninum"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9663,
+          "confidence": 0.9959,
+          "violations": 73,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "54",
+        "text": "Each outgoing institution (out_uninum) is associated with exactly one relocate flag value.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.out_uninum = b.out_uninum WHERE a.relocate_flag <> b.relocate_flag)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.out_uninum",
+            "structure_event.relocate_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9331,
+          "confidence": 0.9958,
+          "violations": 145,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "55",
+        "text": "Each change code corresponds to exactly one change code description, and each description corresponds to exactly one change code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.changecode_desc = b.changecode_desc WHERE a.changecode <> b.changecode) AND NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.changecode = b.changecode WHERE a.changecode_desc <> b.changecode_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.changecode_desc",
+            "structure_event.changecode"
+          ]
+        },
+        "tier": null,
+        "severity": "hard",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 1.0,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "56",
+        "text": "Each change code is associated with exactly one organization role code.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.changecode = b.changecode WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.changecode",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9231,
+          "confidence": 0.9719,
+          "violations": 2,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "57",
+        "text": "Each institution (fi_uninum) corresponds to exactly one institution name, and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.fi_uninum = b.fi_uninum WHERE a.instname <> b.instname) AND NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.instname = b.instname WHERE a.fi_uninum <> b.fi_uninum)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.fi_uninum",
+            "structure_event.instname"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9431,
+          "confidence": 0.9006,
+          "violations": 205,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "58",
+        "text": "A financial institution (fi_uninum) is associated with a single organizational role code (org_role_cde).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.fi_uninum = b.fi_uninum WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.fi_uninum",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9797,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "59",
+        "text": "A financial institution (fi_uninum) is associated with a single acquiring unique number (acq_uninum).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.fi_uninum = b.fi_uninum WHERE a.acq_uninum <> b.acq_uninum)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.fi_uninum",
+            "structure_event.acq_uninum"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 1.0,
+          "confidence": 0.9208,
+          "violations": 0,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "60",
+        "text": "A financial institution (fi_uninum) is associated with a single class type description (class_type_desc).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.fi_uninum = b.fi_uninum WHERE a.class_type_desc <> b.class_type_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.fi_uninum",
+            "structure_event.class_type_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9917,
+          "confidence": 0.9341,
+          "violations": 30,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "61",
+        "text": "A financial institution (fi_uninum) is associated with a single relocate flag (relocate_flag).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.fi_uninum = b.fi_uninum WHERE a.relocate_flag <> b.relocate_flag)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.fi_uninum",
+            "structure_event.relocate_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9997,
+          "confidence": 0.9825,
+          "violations": 1,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "62",
+        "text": "A unique institution number (uninum) is associated with a single certificate number (cert), and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.uninum = b.uninum WHERE a.cert <> b.cert)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.uninum",
+            "structure_event.cert"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9033,
+          "confidence": 0.8968,
+          "violations": 4926,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "63",
+        "text": "A unique institution number (uninum) is associated with a single organizational role code (org_role_cde).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.uninum = b.uninum WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.uninum",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9645,
+          "confidence": 0.9722,
+          "violations": 1809,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "64",
+        "text": "A unique institution number (uninum) is associated with a single acquiring unique number (acq_uninum).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.uninum = b.uninum WHERE a.acq_uninum <> b.acq_uninum)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.uninum",
+            "structure_event.acq_uninum"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9377,
+          "confidence": 0.937,
+          "violations": 3177,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "65",
+        "text": "A unique institution number (uninum) is associated with a single office state abbreviation (off_pstalp).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.uninum = b.uninum WHERE a.off_pstalp <> b.off_pstalp)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.uninum",
+            "structure_event.off_pstalp"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9999,
+          "confidence": 0.9721,
+          "violations": 5,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "66",
+        "text": "A unique institution number (uninum) is associated with a single office service type description (off_servtype_desc).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.uninum = b.uninum WHERE a.off_servtype_desc <> b.off_servtype_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.uninum",
+            "structure_event.off_servtype_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9984,
+          "confidence": 0.971,
+          "violations": 79,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "67",
+        "text": "A unique institution number (uninum) is associated with a single class type description (class_type_desc).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.uninum = b.uninum WHERE a.class_type_desc <> b.class_type_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.uninum",
+            "structure_event.class_type_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9725,
+          "confidence": 0.9779,
+          "violations": 1402,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "68",
+        "text": "A unique institution number (uninum) is associated with a single relocate flag (relocate_flag).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.uninum = b.uninum WHERE a.relocate_flag <> b.relocate_flag)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.uninum",
+            "structure_event.relocate_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9859,
+          "confidence": 0.9874,
+          "violations": 718,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "69",
+        "text": "An institution name (instname) is associated with a single certificate number (cert), and vice versa.",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.instname = b.instname WHERE a.cert <> b.cert)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.instname",
+            "structure_event.cert"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9563,
+          "confidence": 0.9163,
+          "violations": 205,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "70",
+        "text": "An institution name (instname) is associated with a single class type description (class_type_desc).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.instname = b.instname WHERE a.class_type_desc <> b.class_type_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.instname",
+            "structure_event.class_type_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9904,
+          "confidence": 0.9572,
+          "violations": 45,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "71",
+        "text": "An institution name (instname) is associated with a single relocate flag (relocate_flag).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.instname = b.instname WHERE a.relocate_flag <> b.relocate_flag)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.instname",
+            "structure_event.relocate_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9934,
+          "confidence": 0.9829,
+          "violations": 31,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "72",
+        "text": "A certificate number (cert) is associated with a single class type description (class_type_desc).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.cert = b.cert WHERE a.class_type_desc <> b.class_type_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.cert",
+            "structure_event.class_type_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9838,
+          "confidence": 0.9924,
+          "violations": 95,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "73",
+        "text": "A certificate number (cert) is associated with a single relocate flag (relocate_flag).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.cert = b.cert WHERE a.relocate_flag <> b.relocate_flag)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.cert",
+            "structure_event.relocate_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9007,
+          "confidence": 0.9861,
+          "violations": 583,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "74",
+        "text": "A transaction number (transnum) is associated with a single financial institution (fi_uninum).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.transnum = b.transnum WHERE a.fi_uninum <> b.fi_uninum)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.transnum",
+            "structure_event.fi_uninum"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9974,
+          "confidence": 0.9334,
+          "violations": 116,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "75",
+        "text": "A transaction number (transnum) is associated with a single organizational role code (org_role_cde).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.transnum = b.transnum WHERE a.org_role_cde <> b.org_role_cde)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.transnum",
+            "structure_event.org_role_cde"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9512,
+          "confidence": 0.9494,
+          "violations": 2201,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "76",
+        "text": "A transaction number (transnum) is associated with a single change code description (changecode_desc).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.transnum = b.transnum WHERE a.changecode_desc <> b.changecode_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.transnum",
+            "structure_event.changecode_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9451,
+          "confidence": 0.9165,
+          "violations": 2477,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "77",
+        "text": "A transaction number (transnum) is associated with a single outgoing unique number (out_uninum).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.transnum = b.transnum WHERE a.out_uninum <> b.out_uninum)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.transnum",
+            "structure_event.out_uninum"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9513,
+          "confidence": 0.9335,
+          "violations": 2195,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "78",
+        "text": "A transaction number (transnum) is associated with a single office service type description (off_servtype_desc).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.transnum = b.transnum WHERE a.off_servtype_desc <> b.off_servtype_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.transnum",
+            "structure_event.off_servtype_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9901,
+          "confidence": 0.9301,
+          "violations": 448,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "79",
+        "text": "A transaction number (transnum) is associated with a single class type description (class_type_desc).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.transnum = b.transnum WHERE a.class_type_desc <> b.class_type_desc)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.transnum",
+            "structure_event.class_type_desc"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9945,
+          "confidence": 0.9864,
+          "violations": 250,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      },
+      {
+        "id": "80",
+        "text": "A transaction number (transnum) is associated with a single relocate flag (relocate_flag).",
+        "expression": "NOT EXISTS (SELECT 1 FROM structure_event a JOIN structure_event b ON a.transnum = b.transnum WHERE a.relocate_flag <> b.relocate_flag)",
+        "scope": {
+          "tables": [
+            "structure_event"
+          ],
+          "columns": [
+            "structure_event.transnum",
+            "structure_event.relocate_flag"
+          ]
+        },
+        "tier": null,
+        "severity": "soft",
+        "solver_skip_reason": null,
+        "form": "denial_constraint",
+        "provenance": {
+          "profiler": "desbordante",
+          "found_by": [
+            "desbordante"
+          ],
+          "support": 0.9861,
+          "confidence": 0.9851,
+          "violations": 625,
+          "implied_by_ddl": false
+        },
+        "classification": null
+      }
+    ]
+  },
+  "generation_params": null,
+  "seal": null,
+  "source_evidence": {
+    "origin": "live_connection",
+    "engine": "postgres",
+    "host": "host.docker.internal",
+    "port": 5441,
+    "database": "banking_ops",
+    "server_id": "7718337795346423847"
+  }
+}

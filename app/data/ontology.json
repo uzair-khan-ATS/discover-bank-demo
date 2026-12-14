@@ -1,0 +1,504 @@
+{
+ "classes": [
+  {
+   "name": "InsuredInstitution",
+   "label": "Insured Institution",
+   "comment": "An FDIC-insured bank or savings institution, active or inactive, with latest reported totals.",
+   "table": "institution",
+   "uri": "https://ascend.example/banking/ontology#InsuredInstitution"
+  },
+  {
+   "name": "Branch",
+   "label": "Branch",
+   "comment": "A branch or office location operated by an insured institution, including main offices.",
+   "table": "branch",
+   "uri": "https://ascend.example/banking/ontology#Branch"
+  },
+  {
+   "name": "QuarterlyFinancialReport",
+   "label": "Quarterly Financial Report",
+   "comment": "Quarterly Call Report financials of an institution: balance sheet, earnings, asset quality, capital ratios.",
+   "table": "quarterly_financials",
+   "uri": "https://ascend.example/banking/ontology#QuarterlyFinancialReport"
+  },
+  {
+   "name": "StructureEvent",
+   "label": "Structure Event",
+   "comment": "A structural change such as branch opening, closing, relocation, sale, merger or failure.",
+   "table": "structure_event",
+   "uri": "https://ascend.example/banking/ontology#StructureEvent"
+  },
+  {
+   "name": "BankFailure",
+   "label": "Bank Failure",
+   "comment": "Failure or assistance transaction of an insured institution, with resolution type and Deposit Insurance Fund cost.",
+   "table": "bank_failure",
+   "uri": "https://ascend.example/banking/ontology#BankFailure"
+  },
+  {
+   "name": "ConsumerComplaint",
+   "label": "Consumer Complaint",
+   "comment": "A consumer complaint about a financial product sent to a company for response via CFPB.",
+   "table": "consumer_complaint",
+   "uri": "https://ascend.example/banking/ontology#ConsumerComplaint"
+  },
+  {
+   "name": "FinancialCompany",
+   "label": "Financial Company",
+   "comment": "A company named in consumer complaints; may or may not be an insured institution.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#FinancialCompany"
+  },
+  {
+   "name": "HoldingCompany",
+   "label": "Holding Company",
+   "comment": "Regulatory top holding company that controls one or more insured institutions.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#HoldingCompany"
+  },
+  {
+   "name": "State",
+   "label": "State",
+   "comment": "US state or territory identified by postal abbreviation, locating institutions, branches and complaints.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#State"
+  },
+  {
+   "name": "Regulator",
+   "label": "Regulator",
+   "comment": "A supervisory agency such as the Federal Reserve, FDIC, OCC or CFPB.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#Regulator"
+  },
+  {
+   "name": "SupervisoryDocument",
+   "label": "Supervisory Document",
+   "comment": "A published supervisory publication issued by one or more regulators.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#SupervisoryDocument"
+  },
+  {
+   "name": "SupervisoryGuidance",
+   "label": "Supervisory Guidance",
+   "comment": "A supervisory document setting sound risk management principles, e.g. SR 11-7 or third-party guidance.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#SupervisoryGuidance"
+  },
+  {
+   "name": "RiskReport",
+   "label": "Risk Report",
+   "comment": "A periodic supervisory document assessing financial system condition and emerging risks.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#RiskReport"
+  },
+  {
+   "name": "FailureReview",
+   "label": "Failure Review",
+   "comment": "A supervisory document analyzing why a specific bank failed and lessons for supervision.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#FailureReview"
+  },
+  {
+   "name": "SupervisoryExpectation",
+   "label": "Supervisory Expectation",
+   "comment": "A specific expectation on banks stated in a supervisory document, e.g. test contingency funding.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#SupervisoryExpectation"
+  },
+  {
+   "name": "RiskArea",
+   "label": "Risk Area",
+   "comment": "A risk category such as liquidity, interest rate, credit, model, third-party, fraud or cyber.",
+   "table": "",
+   "uri": "https://ascend.example/banking/ontology#RiskArea"
+  }
+ ],
+ "properties": [
+  {
+   "name": "operatesBranch",
+   "label": "operates branch",
+   "type": "object",
+   "domain": "InsuredInstitution",
+   "range": "Branch",
+   "comment": "Institution operating the branch, via branch cert."
+  },
+  {
+   "name": "hasQuarterlyReport",
+   "label": "has quarterly report",
+   "type": "object",
+   "domain": "InsuredInstitution",
+   "range": "QuarterlyFinancialReport",
+   "comment": "Call Report filed by the institution, via cert."
+  },
+  {
+   "name": "undergoesStructureEvent",
+   "label": "undergoes structure event",
+   "type": "object",
+   "domain": "InsuredInstitution",
+   "range": "StructureEvent",
+   "comment": "Structure change affecting the institution, via cert."
+  },
+  {
+   "name": "affectsBranch",
+   "label": "affects branch",
+   "type": "object",
+   "domain": "StructureEvent",
+   "range": "Branch",
+   "comment": "Branch acquired or affected by the event, via acq_uninum."
+  },
+  {
+   "name": "experiencedFailure",
+   "label": "experienced failure",
+   "type": "object",
+   "domain": "InsuredInstitution",
+   "range": "BankFailure",
+   "comment": "Failure or assistance transaction of the institution, via cert."
+  },
+  {
+   "name": "controlledBy",
+   "label": "controlled by",
+   "type": "object",
+   "domain": "InsuredInstitution",
+   "range": "HoldingCompany",
+   "comment": "Top holding company controlling the institution."
+  },
+  {
+   "name": "locatedInState",
+   "label": "located in state",
+   "type": "object",
+   "domain": "InsuredInstitution",
+   "range": "State",
+   "comment": "State of the institution headquarters."
+  },
+  {
+   "name": "branchInState",
+   "label": "branch in state",
+   "type": "object",
+   "domain": "Branch",
+   "range": "State",
+   "comment": "State where the branch is located."
+  },
+  {
+   "name": "filedFromState",
+   "label": "filed from state",
+   "type": "object",
+   "domain": "ConsumerComplaint",
+   "range": "State",
+   "comment": "State of the complaining consumer."
+  },
+  {
+   "name": "concernsCompany",
+   "label": "concerns company",
+   "type": "object",
+   "domain": "ConsumerComplaint",
+   "range": "FinancialCompany",
+   "comment": "Company the complaint was sent to."
+  },
+  {
+   "name": "correspondsToInstitution",
+   "label": "corresponds to institution",
+   "type": "object",
+   "domain": "FinancialCompany",
+   "range": "InsuredInstitution",
+   "comment": "Insured institution matching the complaint company, where one exists."
+  },
+  {
+   "name": "supervisedBy",
+   "label": "supervised by",
+   "type": "object",
+   "domain": "InsuredInstitution",
+   "range": "Regulator",
+   "comment": "Primary federal regulator of the institution."
+  },
+  {
+   "name": "issuedBy",
+   "label": "issued by",
+   "type": "object",
+   "domain": "SupervisoryDocument",
+   "range": "Regulator",
+   "comment": "Agency or agencies publishing the document."
+  },
+  {
+   "name": "statesExpectation",
+   "label": "states expectation",
+   "type": "object",
+   "domain": "SupervisoryDocument",
+   "range": "SupervisoryExpectation",
+   "comment": "Expectation on banks stated in the document."
+  },
+  {
+   "name": "addressesRisk",
+   "label": "addresses risk",
+   "type": "object",
+   "domain": "SupervisoryExpectation",
+   "range": "RiskArea",
+   "comment": "Risk area the expectation targets."
+  },
+  {
+   "name": "reviewsFailure",
+   "label": "reviews failure",
+   "type": "object",
+   "domain": "FailureReview",
+   "range": "BankFailure",
+   "comment": "Failure analyzed by the review, e.g. Silicon Valley Bank."
+  },
+  {
+   "name": "appliesTo",
+   "label": "applies to",
+   "type": "object",
+   "domain": "SupervisoryExpectation",
+   "range": "InsuredInstitution",
+   "comment": "Institutions expected to meet the expectation."
+  },
+  {
+   "name": "certNumber",
+   "label": "has FDIC certificate",
+   "type": "datatype",
+   "domain": "InsuredInstitution",
+   "range": "xsd:integer",
+   "comment": "FDIC certificate number uniquely identifying the institution."
+  },
+  {
+   "name": "institutionName",
+   "label": "has name",
+   "type": "datatype",
+   "domain": "InsuredInstitution",
+   "range": "xsd:string",
+   "comment": "Legal name of the institution."
+  },
+  {
+   "name": "totalAssets",
+   "label": "has total assets",
+   "type": "datatype",
+   "domain": "InsuredInstitution",
+   "range": "xsd:decimal",
+   "comment": "Latest total assets in thousands of dollars."
+  },
+  {
+   "name": "isActive",
+   "label": "is active",
+   "type": "datatype",
+   "domain": "InsuredInstitution",
+   "range": "xsd:boolean",
+   "comment": "Whether the institution is currently active."
+  },
+  {
+   "name": "charterClass",
+   "label": "has charter class",
+   "type": "datatype",
+   "domain": "InsuredInstitution",
+   "range": "xsd:string",
+   "comment": "FDIC bank class code, e.g. N, SM, NM, SB."
+  },
+  {
+   "name": "branchUniqueNumber",
+   "label": "has branch number",
+   "type": "datatype",
+   "domain": "Branch",
+   "range": "xsd:integer",
+   "comment": "FDIC unique number of the office."
+  },
+  {
+   "name": "isMainOffice",
+   "label": "is main office",
+   "type": "datatype",
+   "domain": "Branch",
+   "range": "xsd:boolean",
+   "comment": "Whether the office is the institution's main office."
+  },
+  {
+   "name": "establishedDate",
+   "label": "established on",
+   "type": "datatype",
+   "domain": "Branch",
+   "range": "xsd:date",
+   "comment": "Date the branch was established."
+  },
+  {
+   "name": "reportDate",
+   "label": "reported on",
+   "type": "datatype",
+   "domain": "QuarterlyFinancialReport",
+   "range": "xsd:date",
+   "comment": "Quarter-end report date."
+  },
+  {
+   "name": "returnOnAssets",
+   "label": "has return on assets",
+   "type": "datatype",
+   "domain": "QuarterlyFinancialReport",
+   "range": "xsd:decimal",
+   "comment": "Annualized return on assets in percent."
+  },
+  {
+   "name": "uninsuredDeposits",
+   "label": "has uninsured deposits",
+   "type": "datatype",
+   "domain": "QuarterlyFinancialReport",
+   "range": "xsd:decimal",
+   "comment": "Estimated uninsured deposits in thousands of dollars."
+  },
+  {
+   "name": "tier1LeverageRatio",
+   "label": "has tier 1 leverage ratio",
+   "type": "datatype",
+   "domain": "QuarterlyFinancialReport",
+   "range": "xsd:decimal",
+   "comment": "Tier 1 leverage capital ratio in percent."
+  },
+  {
+   "name": "changeType",
+   "label": "has change type",
+   "type": "datatype",
+   "domain": "StructureEvent",
+   "range": "xsd:string",
+   "comment": "Description of change, e.g. branch opening or merger."
+  },
+  {
+   "name": "effectiveDate",
+   "label": "effective on",
+   "type": "datatype",
+   "domain": "StructureEvent",
+   "range": "xsd:date",
+   "comment": "Date the structure change took effect."
+  },
+  {
+   "name": "failureDate",
+   "label": "failed on",
+   "type": "datatype",
+   "domain": "BankFailure",
+   "range": "xsd:date",
+   "comment": "Date the institution failed or received assistance."
+  },
+  {
+   "name": "resolutionType",
+   "label": "resolved by",
+   "type": "datatype",
+   "domain": "BankFailure",
+   "range": "xsd:string",
+   "comment": "Resolution type, e.g. failure or assistance."
+  },
+  {
+   "name": "estimatedLoss",
+   "label": "has estimated loss",
+   "type": "datatype",
+   "domain": "BankFailure",
+   "range": "xsd:decimal",
+   "comment": "Estimated Deposit Insurance Fund loss in thousands of dollars."
+  },
+  {
+   "name": "acquirerName",
+   "label": "acquired by",
+   "type": "datatype",
+   "domain": "BankFailure",
+   "range": "xsd:string",
+   "comment": "Name of the acquiring bidder institution."
+  },
+  {
+   "name": "product",
+   "label": "concerns product",
+   "type": "datatype",
+   "domain": "ConsumerComplaint",
+   "range": "xsd:string",
+   "comment": "Financial product the complaint concerns."
+  },
+  {
+   "name": "issue",
+   "label": "raises issue",
+   "type": "datatype",
+   "domain": "ConsumerComplaint",
+   "range": "xsd:string",
+   "comment": "Issue the consumer reported."
+  },
+  {
+   "name": "dateReceived",
+   "label": "received on",
+   "type": "datatype",
+   "domain": "ConsumerComplaint",
+   "range": "xsd:date",
+   "comment": "Date CFPB received the complaint."
+  },
+  {
+   "name": "timelyResponse",
+   "label": "answered timely",
+   "type": "datatype",
+   "domain": "ConsumerComplaint",
+   "range": "xsd:boolean",
+   "comment": "Whether the company responded on time."
+  },
+  {
+   "name": "companyName",
+   "label": "has name",
+   "type": "datatype",
+   "domain": "FinancialCompany",
+   "range": "xsd:string",
+   "comment": "Company name as reported in complaints."
+  },
+  {
+   "name": "stateCode",
+   "label": "has postal code",
+   "type": "datatype",
+   "domain": "State",
+   "range": "xsd:string",
+   "comment": "Two-letter postal abbreviation."
+  },
+  {
+   "name": "documentTitle",
+   "label": "has title",
+   "type": "datatype",
+   "domain": "SupervisoryDocument",
+   "range": "xsd:string",
+   "comment": "Title of the supervisory document."
+  },
+  {
+   "name": "publicationDate",
+   "label": "published on",
+   "type": "datatype",
+   "domain": "SupervisoryDocument",
+   "range": "xsd:date",
+   "comment": "Date the document was published."
+  },
+  {
+   "name": "expectationText",
+   "label": "has text",
+   "type": "datatype",
+   "domain": "SupervisoryExpectation",
+   "range": "xsd:string",
+   "comment": "Wording of the expectation on banks."
+  },
+  {
+   "name": "regulatorName",
+   "label": "has name",
+   "type": "datatype",
+   "domain": "Regulator",
+   "range": "xsd:string",
+   "comment": "Name of the agency."
+  }
+ ],
+ "schema": [
+  {
+   "name": "bank_failure",
+   "rows": 4120
+  },
+  {
+   "name": "branch",
+   "rows": 77954
+  },
+  {
+   "name": "consumer_complaint",
+   "rows": 203491
+  },
+  {
+   "name": "institution",
+   "rows": 27839
+  },
+  {
+   "name": "quarterly_financials",
+   "rows": 149112
+  },
+  {
+   "name": "structure_event",
+   "rows": 68251
+  }
+ ]
+}

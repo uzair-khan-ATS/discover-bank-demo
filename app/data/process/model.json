@@ -1,0 +1,1802 @@
+{
+ "branch_network": {
+  "grain": "branch (uninum)",
+  "num_cases": 9968,
+  "num_events": 22110,
+  "built_from": "structure_event.effdate, changecode",
+  "start_activities": {
+   "structure_event.effdate#Change in Physical Location (FO or BR)": 1587,
+   "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure": 4889,
+   "structure_event.effdate#Branch Purchased": 839,
+   "structure_event.effdate#Branch Closing": 194,
+   "structure_event.effdate#Branch Sold": 106,
+   "structure_event.effdate#Branch Opening": 2353
+  },
+  "end_activities": {
+   "structure_event.effdate#Change in Physical Location (FO or BR)": 1201,
+   "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure": 2617,
+   "structure_event.effdate#Branch Sold": 995,
+   "structure_event.effdate#Branch Closing": 4825,
+   "structure_event.effdate#Branch Purchased": 202,
+   "structure_event.effdate#Branch Opening": 128
+  },
+  "dfg_edges": [
+   {
+    "source": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "target": "structure_event.effdate#Branch Closing",
+    "count": 3367
+   },
+   {
+    "source": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "target": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "count": 1534
+   },
+   {
+    "source": "structure_event.effdate#Branch Purchased",
+    "target": "structure_event.effdate#Branch Sold",
+    "count": 1180
+   },
+   {
+    "source": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "target": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "count": 922
+   },
+   {
+    "source": "structure_event.effdate#Branch Opening",
+    "target": "structure_event.effdate#Branch Closing",
+    "count": 896
+   },
+   {
+    "source": "structure_event.effdate#Branch Opening",
+    "target": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "count": 786
+   },
+   {
+    "source": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "target": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "count": 576
+   },
+   {
+    "source": "structure_event.effdate#Branch Opening",
+    "target": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "count": 540
+   },
+   {
+    "source": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "target": "structure_event.effdate#Branch Closing",
+    "count": 461
+   },
+   {
+    "source": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "target": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "count": 405
+   },
+   {
+    "source": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "target": "structure_event.effdate#Branch Purchased",
+    "count": 269
+   },
+   {
+    "source": "structure_event.effdate#Branch Closing",
+    "target": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "count": 182
+   },
+   {
+    "source": "structure_event.effdate#Branch Sold",
+    "target": "structure_event.effdate#Branch Purchased",
+    "count": 174
+   },
+   {
+    "source": "structure_event.effdate#Branch Opening",
+    "target": "structure_event.effdate#Branch Purchased",
+    "count": 136
+   },
+   {
+    "source": "structure_event.effdate#Branch Sold",
+    "target": "structure_event.effdate#Branch Closing",
+    "count": 113
+   },
+   {
+    "source": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "target": "structure_event.effdate#Branch Opening",
+    "count": 100
+   },
+   {
+    "source": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "target": "structure_event.effdate#Branch Purchased",
+    "count": 87
+   },
+   {
+    "source": "structure_event.effdate#Branch Purchased",
+    "target": "structure_event.effdate#Branch Purchased",
+    "count": 60
+   },
+   {
+    "source": "structure_event.effdate#Branch Sold",
+    "target": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "count": 58
+   },
+   {
+    "source": "structure_event.effdate#Branch Purchased",
+    "target": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "count": 48
+   },
+   {
+    "source": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "target": "structure_event.effdate#Branch Sold",
+    "count": 36
+   },
+   {
+    "source": "structure_event.effdate#Branch Purchased",
+    "target": "structure_event.effdate#Branch Closing",
+    "count": 34
+   },
+   {
+    "source": "structure_event.effdate#Branch Closing",
+    "target": "structure_event.effdate#Branch Opening",
+    "count": 32
+   },
+   {
+    "source": "structure_event.effdate#Branch Opening",
+    "target": "structure_event.effdate#Branch Sold",
+    "count": 30
+   },
+   {
+    "source": "structure_event.effdate#Branch Purchased",
+    "target": "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+    "count": 28
+   },
+   {
+    "source": "structure_event.effdate#Branch Sold",
+    "target": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "count": 20
+   },
+   {
+    "source": "structure_event.effdate#Branch Sold",
+    "target": "structure_event.effdate#Branch Opening",
+    "count": 16
+   },
+   {
+    "source": "structure_event.effdate#Branch Closing",
+    "target": "structure_event.effdate#Branch Sold",
+    "count": 15
+   },
+   {
+    "source": "structure_event.effdate#Branch Purchased",
+    "target": "structure_event.effdate#Branch Opening",
+    "count": 15
+   },
+   {
+    "source": "structure_event.effdate#Branch Closing",
+    "target": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "count": 9
+   },
+   {
+    "source": "structure_event.effdate#Change in Physical Location (FO or BR)",
+    "target": "structure_event.effdate#Branch Sold",
+    "count": 9
+   },
+   {
+    "source": "structure_event.effdate#Branch Closing",
+    "target": "structure_event.effdate#Branch Purchased",
+    "count": 2
+   },
+   {
+    "source": "structure_event.effdate#Branch Closing",
+    "target": "structure_event.effdate#Branch Closing",
+    "count": 1
+   },
+   {
+    "source": "structure_event.effdate#Branch Sold",
+    "target": "structure_event.effdate#Branch Sold",
+    "count": 1
+   }
+  ],
+  "variants": [
+   {
+    "count": 2821,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 963,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 885,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 582,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 554,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 547,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 426,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 345,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 342,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 241,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 197,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 196,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 152,
+    "sequence": [
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 138,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 123,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 118,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 81,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 78,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 74,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Opening"
+    ]
+   },
+   {
+    "count": 70,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 68,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 41,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 36,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 36,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 34,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 31,
+    "sequence": [
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Opening"
+    ]
+   },
+   {
+    "count": 29,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 29,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 28,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 28,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 27,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 24,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 23,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 21,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 21,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 20,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 20,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 17,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 16,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 16,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Opening"
+    ]
+   },
+   {
+    "count": 15,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 15,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 14,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 13,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 13,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 13,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 13,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 13,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 12,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 11,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 10,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 10,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 10,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 9,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 9,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 9,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 9,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 9,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 8,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 7,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 7,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 6,
+    "sequence": [
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 6,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 6,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 6,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 6,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 5,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 5,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 5,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 5,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 5,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 5,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 5,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Opening"
+    ]
+   },
+   {
+    "count": 4,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 4,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 4,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 4,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 4,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 4,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 4,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 3,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 2,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Opening"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Branch Opening"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Branch Closing"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Acquired in Merger/Consolidation/Failure",
+     "structure_event.effdate#Branch Closing",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   },
+   {
+    "count": 1,
+    "sequence": [
+     "structure_event.effdate#Branch Opening",
+     "structure_event.effdate#Branch Purchased",
+     "structure_event.effdate#Branch Sold",
+     "structure_event.effdate#Change in Physical Location (FO or BR)"
+    ]
+   }
+  ]
+ }
+}

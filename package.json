@@ -1,0 +1,10 @@
+{
+  "name": "discover-bank-demo",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^4.10.38",
+    "pg": "^8.23.1"
+  }
+}

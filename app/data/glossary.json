@@ -1,0 +1,683 @@
+{
+ "built": "2026-12-12T09:23:05.034Z",
+ "terms": [
+  {
+   "class": "InsuredInstitution",
+   "term": "Insured Institution",
+   "definition": "A bank or savings institution whose deposits are insured by the FDIC, whether still operating or closed, with its latest reported totals.",
+   "category": "Party",
+   "table": "institution",
+   "rows": 27839,
+   "documents": null,
+   "fields": [
+    {
+     "property": "certNumber",
+     "column": "institution.cert",
+     "meaning": "FDIC certificate number, unique institution ID",
+     "examples": [
+      "32514",
+      "29365",
+      "2571"
+     ]
+    },
+    {
+     "property": "institutionName",
+     "column": "institution.name",
+     "meaning": "Legal name of the institution",
+     "examples": [
+      "First Federal Savings and Loan Association",
+      "First State Bank",
+      "First National Bank"
+     ]
+    },
+    {
+     "property": "totalAssets",
+     "column": "institution.asset",
+     "meaning": "Latest total assets, thousands of dollars",
+     "examples": [
+      "22229",
+      "45347",
+      "24854"
+     ]
+    },
+    {
+     "property": "isActive",
+     "column": "institution.active",
+     "meaning": "Whether institution currently operates",
+     "examples": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "property": "charterClass",
+     "column": "institution.bkclass",
+     "meaning": "FDIC bank class code",
+     "examples": [
+      "NM",
+      "N",
+      "SL"
+     ]
+    },
+    {
+     "property": "locatedInState",
+     "column": "institution.stalp",
+     "meaning": "Headquarters state postal code",
+     "examples": [
+      "TX",
+      "IL",
+      "FL"
+     ]
+    },
+    {
+     "property": "controlledBy",
+     "column": "institution.rssdhcr",
+     "meaning": "Top holding company identifier",
+     "examples": [
+      "1120754",
+      "1073757",
+      "1068294"
+     ]
+    },
+    {
+     "property": "supervisedBy",
+     "column": "institution.regagnt",
+     "meaning": "Primary federal regulator",
+     "examples": [
+      "FDIC",
+      "OCC",
+      "OTS"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "operates branch",
+     "to": [
+      "Branch"
+     ]
+    },
+    {
+     "via": "has quarterly report",
+     "to": [
+      "Quarterly Financial Report"
+     ]
+    },
+    {
+     "via": "undergoes structure event",
+     "to": [
+      "Structure Event"
+     ]
+    },
+    {
+     "via": "experienced failure",
+     "to": [
+      "Bank Failure"
+     ]
+    },
+    {
+     "via": "controlled by",
+     "to": [
+      "Holding Company"
+     ]
+    },
+    {
+     "via": "located in state",
+     "to": [
+      "State"
+     ]
+    },
+    {
+     "via": "supervised by",
+     "to": [
+      "Regulator"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/banking/ontology#InsuredInstitution"
+  },
+  {
+   "class": "Branch",
+   "term": "Branch",
+   "definition": "A physical office of an insured institution, including its main office, where customers are served.",
+   "category": "Location",
+   "table": "branch",
+   "rows": 77954,
+   "documents": null,
+   "fields": [
+    {
+     "property": "branchUniqueNumber",
+     "column": "branch.uninum",
+     "meaning": "FDIC unique office number",
+     "examples": [
+      "11270",
+      "48181",
+      "236427"
+     ]
+    },
+    {
+     "property": "isMainOffice",
+     "column": "branch.mainoff",
+     "meaning": "Whether office is the main office",
+     "examples": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "property": "establishedDate",
+     "column": "branch.estymd",
+     "meaning": "Date branch was established",
+     "examples": [
+      "1889-01-01",
+      "1934-01-01",
+      "1890-01-01"
+     ]
+    },
+    {
+     "property": "branchInState",
+     "column": "branch.stalp",
+     "meaning": "State where branch is located",
+     "examples": [
+      "TX",
+      "CA",
+      "FL"
+     ]
+    },
+    {
+     "property": "operatesBranch",
+     "column": "branch.cert",
+     "meaning": "Certificate of operating institution",
+     "examples": [
+      "628",
+      "3511",
+      "3510"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "branch in state",
+     "to": [
+      "State"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/banking/ontology#Branch"
+  },
+  {
+   "class": "QuarterlyFinancialReport",
+   "term": "Quarterly Financial Report (Call Report)",
+   "definition": "An institution's quarterly regulatory filing showing balance sheet, earnings, loan quality and capital strength.",
+   "category": "Financial",
+   "table": "quarterly_financials",
+   "rows": 149112,
+   "documents": null,
+   "fields": [
+    {
+     "property": "hasQuarterlyReport",
+     "column": "quarterly_financials.cert",
+     "meaning": "Certificate of filing institution",
+     "examples": [
+      "23275",
+      "3226",
+      "25703"
+     ]
+    },
+    {
+     "property": "reportDate",
+     "column": "quarterly_financials.repdte",
+     "meaning": "Quarter-end date of report",
+     "examples": [
+      "2019-03-31",
+      "2019-06-30",
+      "2019-09-30"
+     ]
+    },
+    {
+     "property": "returnOnAssets",
+     "column": "quarterly_financials.roa",
+     "meaning": "Annualized return on assets, percent",
+     "examples": [
+      "0",
+      "0.9768009768009768",
+      "0.351288056206089"
+     ]
+    },
+    {
+     "property": "uninsuredDeposits",
+     "column": "quarterly_financials.depunins",
+     "meaning": "Estimated uninsured deposits, thousands of dollars",
+     "examples": [
+      "0",
+      "250",
+      "1750"
+     ]
+    },
+    {
+     "property": "tier1LeverageRatio",
+     "column": "quarterly_financials.rbc1aaj",
+     "meaning": "Tier 1 leverage capital ratio, percent",
+     "examples": [
+      "0",
+      "100",
+      "12.5"
+     ]
+    }
+   ],
+   "relates": [],
+   "uri": "https://ascend.example/banking/ontology#QuarterlyFinancialReport"
+  },
+  {
+   "class": "StructureEvent",
+   "term": "Structure Event",
+   "definition": "A recorded change to an institution's structure, such as a branch opening, closing, relocation, sale, merger or failure.",
+   "category": "Event",
+   "table": "structure_event",
+   "rows": 68251,
+   "documents": null,
+   "fields": [
+    {
+     "property": "undergoesStructureEvent",
+     "column": "structure_event.cert",
+     "meaning": "Certificate of affected institution",
+     "examples": [
+      "628",
+      "9846",
+      "3511"
+     ]
+    },
+    {
+     "property": "changeType",
+     "column": "structure_event.changecode_desc",
+     "meaning": "Description of the structural change",
+     "examples": [
+      "Branch Closing",
+      "Branch Acquired in Merger/Consolidation/Failure",
+      "Branch Opening"
+     ]
+    },
+    {
+     "property": "effectiveDate",
+     "column": "structure_event.effdate",
+     "meaning": "Date change took effect",
+     "examples": [
+      "2019-12-07",
+      "2026-02-01",
+      "2021-10-08"
+     ]
+    },
+    {
+     "property": "affectsBranch",
+     "column": "structure_event.acq_uninum",
+     "meaning": "Unique number of affected branch",
+     "examples": [
+      "0",
+      "7078",
+      "432614"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "affects branch",
+     "to": [
+      "Branch"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/banking/ontology#StructureEvent"
+  },
+  {
+   "class": "BankFailure",
+   "term": "Bank Failure",
+   "definition": "The closing of an insured institution or a government assistance deal, with how it was resolved and the cost to the Deposit Insurance Fund.",
+   "category": "Event",
+   "table": "bank_failure",
+   "rows": 4120,
+   "documents": null,
+   "fields": [
+    {
+     "property": "experiencedFailure",
+     "column": "bank_failure.cert",
+     "meaning": "Certificate of failed institution",
+     "examples": [
+      "17343",
+      "18462",
+      "31338"
+     ]
+    },
+    {
+     "property": "failureDate",
+     "column": "bank_failure.faildate",
+     "meaning": "Date of failure or assistance",
+     "examples": [
+      "1988-04-20",
+      "1989-03-16",
+      "1989-03-09"
+     ]
+    },
+    {
+     "property": "resolutionType",
+     "column": "bank_failure.restype",
+     "meaning": "Failure or assistance transaction",
+     "examples": [
+      "FAILURE",
+      "ASSISTANCE"
+     ]
+    },
+    {
+     "property": "estimatedLoss",
+     "column": "bank_failure.cost",
+     "meaning": "Estimated insurance fund loss, thousands",
+     "examples": [
+      "0",
+      "1e-05",
+      "1500"
+     ]
+    },
+    {
+     "property": "acquirerName",
+     "column": "bank_failure.bidname",
+     "meaning": "Institution that acquired the failed bank",
+     "examples": [
+      "0",
+      "BRANCH SALE",
+      "PAYOUT"
+     ]
+    }
+   ],
+   "relates": [],
+   "uri": "https://ascend.example/banking/ontology#BankFailure"
+  },
+  {
+   "class": "ConsumerComplaint",
+   "term": "Consumer Complaint",
+   "definition": "A complaint from a consumer about a financial product, forwarded by the CFPB to the company for a response.",
+   "category": "Event",
+   "table": "consumer_complaint",
+   "rows": 203491,
+   "documents": null,
+   "fields": [
+    {
+     "property": "product",
+     "column": "consumer_complaint.product",
+     "meaning": "Financial product complained about",
+     "examples": [
+      "Debt collection",
+      "Checking or savings account",
+      "Credit card"
+     ]
+    },
+    {
+     "property": "issue",
+     "column": "consumer_complaint.issue",
+     "meaning": "Problem the consumer reported",
+     "examples": [
+      "Attempts to collect debt not owed",
+      "Managing an account",
+      "Written notification about debt"
+     ]
+    },
+    {
+     "property": "dateReceived",
+     "column": "consumer_complaint.date_received",
+     "meaning": "Date CFPB received complaint",
+     "examples": [
+      "2024-03-26",
+      "2024-04-02",
+      "2024-04-18"
+     ]
+    },
+    {
+     "property": "timelyResponse",
+     "column": "consumer_complaint.timely_response",
+     "meaning": "Whether company responded on time",
+     "examples": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "property": "filedFromState",
+     "column": "consumer_complaint.state",
+     "meaning": "Consumer's state postal code",
+     "examples": [
+      "CA",
+      "TX",
+      "FL"
+     ]
+    },
+    {
+     "property": "concernsCompany",
+     "column": "consumer_complaint.company",
+     "meaning": "Company receiving the complaint",
+     "examples": [
+      "jpmorgan chase & co.",
+      "bank of america, national association",
+      "capital one financial corporation"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "filed from state",
+     "to": [
+      "State"
+     ]
+    },
+    {
+     "via": "concerns company",
+     "to": [
+      "Financial Company"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/banking/ontology#ConsumerComplaint"
+  },
+  {
+   "class": "FinancialCompany",
+   "term": "Financial Company",
+   "definition": "A company named in consumer complaints; it may be an FDIC-insured bank or another type of financial firm.",
+   "category": "Party",
+   "table": "consumer_complaint",
+   "rows": 203491,
+   "documents": null,
+   "fields": [
+    {
+     "property": "companyName",
+     "column": "consumer_complaint.company",
+     "meaning": "Company name as reported",
+     "examples": [
+      "jpmorgan chase & co.",
+      "bank of america, national association",
+      "capital one financial corporation"
+     ]
+    }
+   ],
+   "relates": [
+    {
+     "via": "corresponds to institution",
+     "to": [
+      "Insured Institution"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/banking/ontology#FinancialCompany"
+  },
+  {
+   "class": "HoldingCompany",
+   "term": "Holding Company",
+   "definition": "The top-level parent company that owns and controls one or more insured institutions, as recognized by regulators.",
+   "category": "Party",
+   "table": "institution",
+   "rows": 27839,
+   "documents": null,
+   "fields": [
+    {
+     "property": "controlledBy",
+     "column": "institution.namehcr",
+     "meaning": "Name of top holding company",
+     "examples": [
+      "NORWEST CORP",
+      "MERCANTILE BCORP INC",
+      "BANC ONE CORP"
+     ]
+    }
+   ],
+   "relates": [],
+   "uri": "https://ascend.example/banking/ontology#HoldingCompany"
+  },
+  {
+   "class": "State",
+   "term": "State",
+   "definition": "A US state or territory, identified by its two-letter postal code, used to locate institutions, branches and complaints.",
+   "category": "Location",
+   "table": "institution",
+   "rows": 27839,
+   "documents": null,
+   "fields": [
+    {
+     "property": "stateCode",
+     "column": "institution.stalp",
+     "meaning": "Two-letter postal abbreviation",
+     "examples": [
+      "TX",
+      "IL",
+      "FL"
+     ]
+    }
+   ],
+   "relates": [],
+   "uri": "https://ascend.example/banking/ontology#State"
+  },
+  {
+   "class": "Regulator",
+   "term": "Regulator",
+   "definition": "A government agency that supervises banks or consumer finance, such as the Federal Reserve, FDIC, OCC or CFPB.",
+   "category": "Party",
+   "table": "institution",
+   "rows": 27839,
+   "documents": null,
+   "fields": [
+    {
+     "property": "regulatorName",
+     "column": "institution.regagnt",
+     "meaning": "Name of primary federal regulator",
+     "examples": [
+      "FDIC",
+      "OCC",
+      "OTS"
+     ]
+    }
+   ],
+   "relates": [],
+   "uri": "https://ascend.example/banking/ontology#Regulator"
+  },
+  {
+   "class": "SupervisoryDocument",
+   "term": "Supervisory Document",
+   "definition": "A publication issued by one or more regulators to guide, inform or assess banks and the financial system.",
+   "category": "Document",
+   "table": null,
+   "rows": null,
+   "documents": 7,
+   "fields": [],
+   "relates": [
+    {
+     "via": "issued by",
+     "to": [
+      "Regulator"
+     ]
+    },
+    {
+     "via": "states expectation",
+     "to": [
+      "Supervisory Expectation"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/banking/ontology#SupervisoryDocument"
+  },
+  {
+   "class": "SupervisoryGuidance",
+   "term": "Supervisory Guidance",
+   "definition": "A regulator document setting out sound risk management principles banks should follow, such as SR 11-7 on model risk.",
+   "category": "Document",
+   "table": null,
+   "rows": null,
+   "documents": 7,
+   "fields": [],
+   "relates": [],
+   "uri": "https://ascend.example/banking/ontology#SupervisoryGuidance"
+  },
+  {
+   "class": "RiskReport",
+   "term": "Risk Report",
+   "definition": "A periodic regulator report assessing the condition of the financial system and highlighting emerging risks.",
+   "category": "Document",
+   "table": null,
+   "rows": null,
+   "documents": 7,
+   "fields": [],
+   "relates": [],
+   "uri": "https://ascend.example/banking/ontology#RiskReport"
+  },
+  {
+   "class": "FailureReview",
+   "term": "Failure Review",
+   "definition": "A regulator document analyzing why a specific bank failed and what supervisors should learn from it.",
+   "category": "Document",
+   "table": null,
+   "rows": null,
+   "documents": 7,
+   "fields": [],
+   "relates": [
+    {
+     "via": "reviews failure",
+     "to": [
+      "Bank Failure"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/banking/ontology#FailureReview"
+  },
+  {
+   "class": "SupervisoryExpectation",
+   "term": "Supervisory Expectation",
+   "definition": "A specific action or standard regulators expect banks to meet, stated in a supervisory document, e.g. testing contingency funding plans.",
+   "category": "Regulatory",
+   "table": null,
+   "rows": null,
+   "documents": 7,
+   "fields": [],
+   "relates": [
+    {
+     "via": "addresses risk",
+     "to": [
+      "Risk Area"
+     ]
+    },
+    {
+     "via": "applies to",
+     "to": [
+      "Insured Institution"
+     ]
+    }
+   ],
+   "uri": "https://ascend.example/banking/ontology#SupervisoryExpectation"
+  },
+  {
+   "class": "RiskArea",
+   "term": "Risk Area",
+   "definition": "A category of risk banks must manage, such as liquidity, interest rate, credit, model, third-party, fraud or cyber risk.",
+   "category": "Regulatory",
+   "table": null,
+   "rows": null,
+   "documents": 7,
+   "fields": [],
+   "relates": [],
+   "uri": "https://ascend.example/banking/ontology#RiskArea"
+  }
+ ]
+}

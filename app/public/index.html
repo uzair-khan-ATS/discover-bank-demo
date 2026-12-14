@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCEND Discover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="ascend-mark.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="10" width="7" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><path d="M10 5.5h3a1 1 0 0 1 1 1V10M14 12.5h-3a1 1 0 0 0-1 1V16"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="13" r="2.5"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3.5 4.5M17.3 6.2l-3.6 5M8 18l2.3-3.3M14.2 14.4l3.2 2.6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 0-3 .5-5.5.5-8z"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></symbol>
+</svg>
+
+<aside class="rail">
+  <nav>
+    <div class="brand"><img src="ascend-mark.png" alt="" class="logo"><span>ASCEND Discover</span></div>
+    <button class="srch" id="nav-search"><svg><use href="#i-search"/></svg>Search</button>
+    <div class="ctx">
+      <div class="ctxh"><svg><use href="#i-box"/></svg>Enterprise Context</div>
+      <button data-view="sources"><svg><use href="#i-db"/></svg>Data sources</button>
+      <button data-view="graph"><svg><use href="#i-graph"/></svg>Knowledge graph</button>
+      <button data-view="rules"><svg><use href="#i-rules"/></svg>Rules</button>
+      <button data-view="glossary"><svg><use href="#i-book"/></svg>Vocabulary</button>
+    </div>
+    <hr>
+    <div class="navh">Applications</div>
+    <button data-view="home" class="on"><svg><use href="#i-home"/></svg>Overview</button>
+    <button data-view="twin"><svg><use href="#i-map"/></svg>Branch map</button>
+    <button data-view="process"><svg><use href="#i-flow"/></svg>Process &amp; what-if</button>
+    <button data-view="ask"><svg><use href="#i-ask"/></svg>Ask Discover</button>
+  </nav>
+  <div class="rail-foot"><hr><div id="status"></div></div>
+</aside>
+
+<main>
+  <!-- OVERVIEW -->
+  <section class="view on" id="home">
+    <header class="vh"><div><h1 id="h-title">Operations overview</h1><p id="h-sub"></p></div></header><div class="figs" id="h-figs"></div>
+    <div class="grid2">
+      <div class="panel"><div class="ph"><h3 id="inc-title">Branch openings and closings per year</h3><span class="key"><i class="sw b2"></i>Opened<i class="sw s"></i>Closed</span></div><div class="fig" id="inc-fig"><svg></svg></div></div>
+      <div class="panel"><div class="ph"><h3 id="est-title">Banks over $1B by uninsured deposits</h3><span class="key"><i class="sw b"></i>under 60%<i class="sw r"></i>over 60%</span></div><div class="fig" id="est-fig"><svg></svg></div></div>
+    </div>
+    <h2 class="sh">Decisions needed<button class="btn" id="agent-alert">Ask the agent to find another</button></h2>
+    <div class="alerts" id="alerts"></div>
+    <div class="alerts" id="alerts-live"></div>
+    <h2 class="sh">How the picture is built</h2>
+    <div class="lineage" id="lineage"></div>
+  </section>
+
+  <!-- DATA SOURCES -->
+  <section class="view" id="sources">
+    <header class="vh"><div><h1>Data sources</h1><p id="s-sub"></p></div></header><div class="figs" id="s-figs"></div>
+    <div class="seg" id="s-tabs"><button data-t="db" class="on">Banking database</button><button data-t="docs">Documents</button></div>
+    <div id="s-db">
+      <div class="panel"><div class="ph"><h3>Entity-relationship diagram</h3><span class="key"><i class="ln d"></i>Found by Discover<i class="ln m"></i>Added by us, measured on the data</span></div><div class="scroll"><svg id="erd"></svg></div></div>
+      <div class="panel" id="table-view"></div>
+    </div>
+    <div id="s-docs" hidden><div class="docgrid"><div id="doc-list"></div><div class="panel docview" id="doc-view"></div></div></div>
+  </section>
+
+  <!-- BRANCH MAP -->
+  <section class="view" id="twin">
+    <header class="vh"><div><h1>Branch map</h1><p id="t-sub"></p></div></header><div class="figs" id="t-figs"></div>
+    <div class="twin">
+      <div class="panel stage-light">
+        <div class="tbar"><button class="play" id="t-play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button><input type="range" id="t-year" min="2018" max="2026" value="2026"><span class="yr" id="t-clock">2026</span></div>
+        <div class="tstate" id="t-state"></div>
+        <div id="t-filter" class="filter" hidden></div>
+        <div class="tmap"><canvas id="bmap"></canvas><div class="pzoom"><button id="tz-in" aria-label="Zoom in">+</button><button id="tz-out" aria-label="Zoom out">−</button><button id="tz-reset">Reset</button></div></div>
+        <div class="key tkey"><i class="sw t2"></i>Branch<i class="sw g2"></i>Opened that year<i class="sw r"></i>Closed that year<i class="sw dm"></i>Bank failure<i class="sw hl"></i>Selected bank</div>
+      </div>
+      <div class="panel side" id="asset"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="view" id="process">
+    <header class="vh"><div><h1 id="p-title">Process &amp; what-if</h1><p id="p-sub"></p></div></header><div class="figs" id="p-figs"></div>
+    <div class="seg wrap" id="p-list"></div>
+    <div class="proc">
+      <div class="panel">
+        <div class="ph"><div class="seg small" id="p-mode"><button data-m="freq" class="on">Frequency</button><button data-m="wait">Wait time</button></div>
+          <label class="cov">Paths shown <input type="range" id="p-var" min="1" max="10" value="4"><b id="p-var-l"></b></label></div>
+        <div class="pmap"><svg id="pmap"></svg><div class="pzoom"><button id="pz-in" aria-label="Zoom in">+</button><button id="pz-out" aria-label="Zoom out">−</button><button id="pz-fit">Fit</button></div><span class="phint">Scroll to zoom · drag to move</span></div>
+        <div class="replay"><button class="play" id="p-play" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button><div class="rtrack"><div id="p-prog"></div></div><span id="p-clock" class="yr small"></span><span id="p-wip" class="muted"></span></div>
+      </div>
+      <div class="panel side" id="sim"></div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="view" id="rules">
+    <header class="vh"><div><h1>Rules</h1><p id="r-sub"></p></div></header><div class="figs" id="r-figs"></div>
+    <div class="panel" id="dq"></div>
+    <div class="toolbar"><input id="r-q" placeholder="Filter rules by table, column or words"></div>
+    <div id="r-list"></div>
+  </section>
+
+  <!-- KNOWLEDGE GRAPH -->
+  <section class="view" id="graph">
+    <div class="gstage">
+      <div id="gcanvas"></div>
+      <div class="gtop">
+        <div class="gtitle"><h1>Knowledge graph</h1><p id="g-sub"></p></div>
+        <div class="gsearch"><input id="g-q" placeholder="Find a bank, holding company, failure, complaint company or document…" autocomplete="off"><div id="g-hits"></div></div>
+      </div>
+      <div class="gkinds" id="g-kinds"></div>
+      <div class="ginspect" id="g-node" hidden></div>
+      <div class="gzoom"><button id="g-in">+</button><button id="g-out">−</button><button id="g-fit">Fit</button></div>
+    </div>
+  </section>
+
+  <!-- VOCABULARY -->
+  <section class="view" id="glossary">
+    <header class="vh"><div><h1>Ontology</h1></div><div class="hact"><a class="btn" href="/ontology.ttl">Download ontology (OWL)</a></div></header>
+    <div class="seg" id="o-tabs"><button data-t="terms" class="on">Vocabulary</button><button data-t="rel">Relations</button></div>
+    <div id="o-terms"><div class="toolbar"><input id="o-q" placeholder="Filter terms"></div>
+    <div id="terms"></div></div>
+    <div id="o-relv" hidden><div class="panel" id="o-rel"><div class="ph"><div><h3>Relations</h3><p class="psub">How the concepts connect. Hover a concept to trace its relations; click it to read its definition in Vocabulary.</p></div><span class="key" id="o-key"></span></div><div class="omap"><svg id="o-map"></svg></div></div></div>
+  </section>
+
+  <!-- ASK -->
+  <section class="view" id="ask">
+    <div class="chat" id="chat">
+      <div class="greet"><img src="ascend-mark.png" alt=""><h1>What should we look into today?</h1></div>
+      <div id="thread"></div>
+      <form id="ask-form" class="composer">
+        <label for="ask-q" class="sr">Question</label>
+        <textarea id="ask-q" rows="1" placeholder="Ask about any bank, branch network, complaint trend or supervisory guidance" autocomplete="off"></textarea>
+        <div class="cbar">
+          <span class="csrc"><svg><use href="#i-db"/></svg>Database · documents · Discover</span>
+          <button class="send" id="ask-send" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M3.6 2.4 21.3 11c.8.4.8 1.6 0 2L3.6 21.6c-.9.4-1.8-.4-1.5-1.3l2.4-7.6 8.4-.4c.4 0 .4-.6 0-.6l-8.4-.4-2.4-7.6c-.3-.9.6-1.7 1.5-1.3Z"/></svg></button>
+        </div>
+      </form>
+      <p class="chint">Answers come from the live database, the documents and Discover's findings, with sources. Enter to send, Shift+Enter for a new line.</p>
+      <ul class="chips" id="suggest"></ul>
+    </div>
+  </section>
+</main>
+<script src="vendor/dagre.min.js"></script>
+<script src="vendor/graph-stack.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,826 @@
+{
+ "built": "2026-12-12T09:17:13.755Z",
+ "docs": [
+  {
+   "file": "fed-financial-stability-report-2024-11.pdf",
+   "kind": "pdf",
+   "pages": 69,
+   "chars": 140552,
+   "type": "risk_report",
+   "data": {
+    "title": "Financial Stability Report November 2024",
+    "issuer": "Federal Reserve Board",
+    "published": "2024-11",
+    "doc_type": "risk_report",
+    "summary": "Fed assessment of US financial vulnerabilities: elevated asset valuations, moderate household and business debt, notable financial leverage and funding risks, and near-term risks including geopolitics, recession, and cyber events.",
+    "themes": [
+     {
+      "theme": "Asset valuations",
+      "finding": "Valuation pressures elevated in equities, corporate debt, housing; CRE fundamentals deteriorating, especially office and multifamily."
+     },
+     {
+      "theme": "Bank capital",
+      "finding": "Banking system sound; CET1 ratios near decade highs, but fair value losses on fixed-rate assets remain sizable."
+     },
+     {
+      "theme": "CRE credit quality",
+      "finding": "Office CRE delinquencies rising at large banks; multifamily fundamentals deteriorating."
+     },
+     {
+      "theme": "Bank funding shifts",
+      "finding": "Uninsured deposits declined, replaced by brokered, reciprocal deposits and short-term wholesale funding."
+     },
+     {
+      "theme": "Consumer credit stress",
+      "finding": "Credit card delinquencies highest since 2010; auto delinquencies above normal, driven by nonprime borrowers."
+     },
+     {
+      "theme": "Hedge fund leverage",
+      "finding": "Hedge fund leverage at or near highest since 2013, partly from Treasury basis trades."
+     }
+    ],
+    "expectations": [],
+    "institutions_named": [],
+    "metrics": [
+     {
+      "metric": "AFS securities unrealized losses, 2024:Q2",
+      "value": "$203 billion"
+     },
+     {
+      "metric": "HTM securities unrealized losses, 2024:Q2",
+      "value": "$308 billion"
+     },
+     {
+      "metric": "Runnable money-like liabilities",
+      "value": "Over $22 trillion, 76% of GDP"
+     },
+     {
+      "metric": "G-SIB HQLA above LCR requirement",
+      "value": "18 percent more on average"
+     },
+     {
+      "metric": "Uninsured deposits outstanding",
+      "value": "$6,716 billion"
+     },
+     {
+      "metric": "CMBS loan delinquency rate, August 2024",
+      "value": "Close to 4.5 percent"
+     }
+    ],
+    "governs_tables": [
+     "quarterly_financials"
+    ],
+    "ai_relevance": "Notes cyberattack risk has grown amid rapid advancements in artificial intelligence; third-party software malfunctions can cause significant disruptions."
+   },
+   "grounded": {
+    "institutions": [],
+    "tables": [
+     "quarterly_financials"
+    ]
+   }
+  },
+  {
+   "file": "fed-oig-material-loss-review-svb-2023.pdf",
+   "kind": "pdf",
+   "pages": 53,
+   "chars": 124479,
+   "type": "failure_review",
+   "data": {
+    "title": "Material Loss Review of Silicon Valley Bank",
+    "issuer": "Federal Reserve Board Office of Inspector General",
+    "published": "2023-09-25",
+    "doc_type": "failure_review",
+    "summary": "OIG review finds SVB failed from concentrations, rapid growth, long-duration securities, and weak governance. Fed supervision did not evolve with growth, mishandled the RBO-to-LFBO transition, and underweighted interest rate risk.",
+    "themes": [
+     {
+      "theme": "Concentration risk",
+      "finding": "Venture-focused depositor base, 94% uninsured deposits, and HTM securities near 46% of assets created layered concentrations."
+     },
+     {
+      "theme": "Rapid growth",
+      "finding": "Assets doubled twice in five years, from about $50 billion to over $200 billion."
+     },
+     {
+      "theme": "Governance weaknesses",
+      "finding": "Board lacked large-bank experience, failed to hold management accountable; risk management and internal audit ineffective."
+     },
+     {
+      "theme": "Interest rate risk",
+      "finding": "SVB removed hedges in 2022; unrealized HTM losses rose to $15.2 billion; IRR models unreliable."
+     },
+     {
+      "theme": "Supervisory delays",
+      "finding": "Supervisors kept satisfactory ratings despite known weaknesses; downgrades came only in August 2022."
+     },
+     {
+      "theme": "Portfolio transition",
+      "finding": "Dedicated supervisory team not fully staffed until August 2022, over a year after LFBO transition."
+     }
+    ],
+    "expectations": [
+     {
+      "requirement": "Risk management must evolve commensurately with asset growth, complexity, and risk",
+      "applies_to": "banks under $100 billion",
+      "where": "Finding 1, p. 31"
+     },
+     {
+      "requirement": "Boards must hold management accountable for effective risk management programs",
+      "applies_to": "bank boards of directors",
+      "where": "Causes of the Failure, p. 13"
+     },
+     {
+      "requirement": "Maintain independent three-lines-of-defense framework with effective internal audit coverage",
+      "applies_to": "growing banks",
+      "where": "p. 14"
+     },
+     {
+      "requirement": "Use granular deposit segmentation to model stress outflows; test contingency funding plan",
+      "applies_to": "banks managing liquidity risk",
+      "where": "p. 14"
+     },
+     {
+      "requirement": "Maintain reliable interest rate risk simulations to support asset-liability decisions",
+      "applies_to": "banks with large securities portfolios",
+      "where": "Finding 3, p. 42"
+     },
+     {
+      "requirement": "Incentive compensation should consider risk management deficiencies",
+      "applies_to": "bank executives and boards",
+      "where": "p. 14"
+     },
+     {
+      "requirement": "Assess unrealized securities losses' effect on capital and going-concern ability",
+      "applies_to": "examiners and banks",
+      "where": "Finding 3, p. 42"
+     }
+    ],
+    "institutions_named": [
+     "Silicon Valley Bank",
+     "Silicon Valley Bank Financial Group",
+     "Silvergate Bank",
+     "Silvergate Capital Corporation"
+    ],
+    "metrics": [
+     {
+      "metric": "Estimated loss to Deposit Insurance Fund",
+      "value": "About $16.1 billion (initially $20 billion)"
+     },
+     {
+      "metric": "Uninsured share of deposits, year-end 2022",
+      "value": "Over 94 percent"
+     },
+     {
+      "metric": "Deposit withdrawals on March 9, 2023",
+      "value": "$42 billion, nearly 25% of deposits"
+     },
+     {
+      "metric": "Pending withdrawal requests March 10",
+      "value": "$100 billion"
+     },
+     {
+      "metric": "HTM unrealized losses, year-end 2022",
+      "value": "About $15.2 billion"
+     },
+     {
+      "metric": "Unrealized losses to capital, Q3 2022",
+      "value": "110 percent"
+     }
+    ],
+    "governs_tables": [
+     "bank_failure",
+     "institution",
+     "quarterly_financials"
+    ],
+    "ai_relevance": "Questions BETR surveillance models' fit for large banks; flags SVB's unreliable IRR models and urges integrating surveillance analytics into exam planning."
+   },
+   "grounded": {
+    "institutions": [
+     {
+      "named": "Silicon Valley Bank",
+      "cert": 24735,
+      "name": "Silicon Valley Bank",
+      "active": false
+     },
+     {
+      "named": "Silvergate Bank",
+      "cert": 27330,
+      "name": "Silvergate Bank",
+      "active": false
+     }
+    ],
+    "tables": [
+     "bank_failure",
+     "institution",
+     "quarterly_financials"
+    ]
+   }
+  },
+  {
+   "file": "fed-review-svb-supervision-2023.pdf",
+   "kind": "pdf",
+   "pages": 118,
+   "chars": 298351,
+   "type": "failure_review",
+   "data": {
+    "title": "Fed Review of Silicon Valley Bank Supervision",
+    "issuer": "Federal Reserve Board",
+    "published": "2023-04-28",
+    "doc_type": "failure_review",
+    "summary": "Fed self-assessment finds SVB failed due to board and management failures in interest rate and liquidity risk, compounded by slow, insufficiently forceful supervision and weakened tailoring-era regulation.",
+    "themes": [
+     {
+      "theme": "Governance failure",
+      "finding": "Board lacked risk information, did not hold management accountable; pay tied to short-term earnings."
+     },
+     {
+      "theme": "Liquidity risk",
+      "finding": "SVB failed own ILSTs, relied on concentrated uninsured deposits, untested contingency funding."
+     },
+     {
+      "theme": "Interest rate risk",
+      "finding": "Long-term IRR limits breached since 2017; hedges removed, model assumptions changed instead of reducing risk."
+     },
+     {
+      "theme": "Slow supervision",
+      "finding": "Supervisors underappreciated risks, delayed downgrades and enforcement, too consensus-driven and evidence-focused."
+     },
+     {
+      "theme": "Tailoring weakened standards",
+      "finding": "EGRRCPA tailoring lowered capital, liquidity, stress testing requirements and delayed heightened supervision."
+     },
+     {
+      "theme": "Speed of runs",
+      "finding": "Social media and concentrated depositors drove $40 billion outflow in one day."
+     }
+    ],
+    "expectations": [
+     {
+      "requirement": "Boards must oversee management and hold them accountable for risk",
+      "applies_to": "bank boards of directors",
+      "where": "Key Takeaway 1; Executive Summary"
+     },
+     {
+      "requirement": "Remediate ILST shortfalls by raising liquidity, not changing model assumptions",
+      "applies_to": "Regulation YY firms",
+      "where": "Liquidity Supervision, p.56-58"
+     },
+     {
+      "requirement": "Test discount window access and contingent funding sources operationally",
+      "applies_to": "all banks",
+      "where": "Executive Summary p.4; HLR p.59"
+     },
+     {
+      "requirement": "Manage long-run interest rate risk, not short-term profits",
+      "applies_to": "banks with large securities portfolios",
+      "where": "Executive Summary p.3"
+     },
+     {
+      "requirement": "Include risk metrics in senior management incentive compensation",
+      "applies_to": "bank boards and management",
+      "where": "Executive Summary p.3; Barr letter"
+     },
+     {
+      "requirement": "Appoint experienced chief risk officer per Regulation YY 252.33(b)",
+      "applies_to": "large bank holding companies",
+      "where": "Governance section, p.49"
+     },
+     {
+      "requirement": "Risk management infrastructure must keep pace with rapid growth",
+      "applies_to": "fast-growing banks",
+      "where": "Critical Risk Areas, p.45"
+     },
+     {
+      "requirement": "Liquidity models should capture uninsured deposit runoff risk",
+      "applies_to": "banks and supervisors",
+      "where": "Barr letter, p.3"
+     }
+    ],
+    "institutions_named": [
+     "Silicon Valley Bank",
+     "SVB Financial Group",
+     "Silvergate Bank",
+     "Silvergate Capital Corporation",
+     "Wachovia",
+     "Washington Mutual",
+     "Silicon Valley Bank UK Limited"
+    ],
+    "metrics": [
+     {
+      "metric": "Deposit outflows on March 9, 2023",
+      "value": "Over $40 billion"
+     },
+     {
+      "metric": "Expected outflows March 10",
+      "value": "Over $100 billion more"
+     },
+     {
+      "metric": "Uninsured share of deposits, year-end 2022",
+      "value": "About 94 percent"
+     },
+     {
+      "metric": "Open supervisory findings at failure",
+      "value": "31, about triple peers"
+     },
+     {
+      "metric": "Asset growth 2019 to 2021",
+      "value": "$71 billion to over $211 billion"
+     },
+     {
+      "metric": "Lower regulatory capital including AFS losses",
+      "value": "$1.9 billion, December 2022"
+     }
+    ],
+    "governs_tables": [
+     "bank_failure",
+     "institution",
+     "quarterly_financials"
+    ],
+    "ai_relevance": "SVB altered deposit-duration and ILST model assumptions to mask risk; IRR simulations deemed unreliable; regulators urge liquidity models better capture uninsured deposit risk."
+   },
+   "grounded": {
+    "institutions": [
+     {
+      "named": "Silicon Valley Bank",
+      "cert": 24735,
+      "name": "Silicon Valley Bank",
+      "active": false
+     },
+     {
+      "named": "Silvergate Bank",
+      "cert": 27330,
+      "name": "Silvergate Bank",
+      "active": false
+     }
+    ],
+    "tables": [
+     "bank_failure",
+     "institution",
+     "quarterly_financials"
+    ]
+   }
+  },
+  {
+   "file": "fed-sr11-7-model-risk-management.pdf",
+   "kind": "pdf",
+   "pages": 21,
+   "chars": 67058,
+   "type": "supervisory_guidance",
+   "data": {
+    "title": "Supervisory Guidance on Model Risk Management",
+    "issuer": "Federal Reserve Board; Office of the Comptroller of the Currency",
+    "published": "2011-04-04",
+    "doc_type": "supervisory_guidance",
+    "summary": "SR 11-7 guidance on managing model risk through sound model development, implementation and use, independent validation, and strong governance, policies and controls, scaled to a bank's model use.",
+    "themes": [
+     {
+      "theme": "Model definition",
+      "finding": "Models are quantitative methods turning inputs into estimates, including those with qualitative or expert-judgment inputs."
+     },
+     {
+      "theme": "Effective challenge",
+      "finding": "Critical analysis by objective, informed parties with incentives, competence and influence is the guiding principle."
+     },
+     {
+      "theme": "Validation core elements",
+      "finding": "Validation covers conceptual soundness, ongoing monitoring with benchmarking, and outcomes analysis including back-testing."
+     },
+     {
+      "theme": "Vendor models",
+      "finding": "Vendor and third-party models must be validated under the same principles as in-house models."
+     },
+     {
+      "theme": "Governance",
+      "finding": "Board and senior management must set a bank-wide framework covering individual and aggregate model risk."
+     },
+     {
+      "theme": "Proportionality",
+      "finding": "Rigor should match a bank's risk exposures, activities and complexity of model use."
+     }
+    ],
+    "expectations": [
+     {
+      "requirement": "Review each model at least annually to confirm it works as intended",
+      "applies_to": "banks using models",
+      "where": "Section V, p.10"
+     },
+     {
+      "requirement": "Validation performed by staff independent of model development and use",
+      "applies_to": "banks using models",
+      "where": "Section V, p.9"
+     },
+     {
+      "requirement": "Restrict or block use of models with significant validation deficiencies",
+      "applies_to": "banks using models",
+      "where": "Section V, p.10"
+     },
+     {
+      "requirement": "Validate own use of vendor models; maintain contingency plans",
+      "applies_to": "banks using vendor models",
+      "where": "Section V, pp.15-16"
+     },
+     {
+      "requirement": "Board or delegates approve model risk policies and review them annually",
+      "applies_to": "boards of directors",
+      "where": "Section VI, p.17"
+     },
+     {
+      "requirement": "Maintain a comprehensive firm-wide model inventory",
+      "applies_to": "banks using models",
+      "where": "Section VI, p.20"
+     },
+     {
+      "requirement": "Internal audit assesses overall effectiveness of model risk framework",
+      "applies_to": "internal audit functions",
+      "where": "Section VI, p.19"
+     },
+     {
+      "requirement": "Document models so unfamiliar parties understand operation, limitations, assumptions",
+      "applies_to": "model developers and validators",
+      "where": "Section VI, p.21"
+     }
+    ],
+    "institutions_named": [],
+    "metrics": [
+     {
+      "metric": "Minimum model review frequency",
+      "value": "At least annually"
+     },
+     {
+      "metric": "Policy review frequency by board",
+      "value": "Annually"
+     },
+     {
+      "metric": "Core elements of validation",
+      "value": "Three"
+     }
+    ],
+    "governs_tables": [],
+    "ai_relevance": "Foundational guidance governing all quantitative models, including AI and analytics: validation, monitoring, vendor model oversight, documentation and governance requirements."
+   },
+   "grounded": {
+    "institutions": [],
+    "tables": []
+   }
+  },
+  {
+   "file": "fed-supervision-regulation-report-2024-11.pdf",
+   "kind": "pdf",
+   "pages": 38,
+   "chars": 72281,
+   "type": "risk_report",
+   "data": {
+    "title": "Supervision and Regulation Report, November 2024",
+    "issuer": "Federal Reserve Board",
+    "published": "2024-11",
+    "doc_type": "risk_report",
+    "summary": "Banking system remains sound and resilient; capital strong, liquidity stable, but CRE and consumer credit show weakness. Reviews regulatory actions, supervisory ratings, findings, and priorities for large and smaller banks.",
+    "themes": [
+     {
+      "theme": "Capital strength",
+      "finding": "Over 99 percent of banks well capitalized; TCE rose to $2.0 trillion."
+     },
+     {
+      "theme": "CRE credit weakness",
+      "finding": "CRE delinquency highest since 2014; large-bank office loan delinquency reached 11.0 percent."
+     },
+     {
+      "theme": "Consumer credit",
+      "finding": "Credit card and auto delinquencies elevated versus a year earlier."
+     },
+     {
+      "theme": "Liquidity and funding",
+      "finding": "Uninsured deposits' share of assets fell to 2019 levels; funding stable."
+     },
+     {
+      "theme": "LFI ratings",
+      "finding": "Only about one-third of large institutions satisfactory across all three LFI components."
+     },
+     {
+      "theme": "Governance and controls",
+      "finding": "Two-thirds of large-firm findings relate to governance and controls, incl. cyber and BSA/AML."
+     }
+    ],
+    "expectations": [
+     {
+      "requirement": "Maintain prudent liquidity risk management and regularly test contingent funding access",
+      "applies_to": "all banks",
+      "where": "Current Supervisory Priorities, p.15"
+     },
+     {
+      "requirement": "Maintain adequate credit loss reserves and sound underwriting for CRE and consumer loans",
+      "applies_to": "all banks",
+      "where": "Current Supervisory Priorities, p.14"
+     },
+     {
+      "requirement": "Maintain adequate cybersecurity risk management, governance, and controls",
+      "applies_to": "all banks",
+      "where": "p.15"
+     },
+     {
+      "requirement": "Remediate previous supervisory findings",
+      "applies_to": "large financial institutions",
+      "where": "LFI Supervisory Priorities, p.18-19"
+     },
+     {
+      "requirement": "Manage risks of bank-fintech third-party deposit arrangements",
+      "applies_to": "banks partnering with fintechs",
+      "where": "Box 1, p.12"
+     },
+     {
+      "requirement": "Maintain regularly tested contingency funding plans and liquidity coverage of uninsured deposits",
+      "applies_to": "community and regional banks",
+      "where": "CBO and RBO Priorities, p.21"
+     },
+     {
+      "requirement": "Apply quality control standards to automated valuation models",
+      "applies_to": "mortgage originators and secondary market issuers",
+      "where": "Regulatory Developments, p.12"
+     }
+    ],
+    "institutions_named": [
+     "Ally Financial Inc.",
+     "American Express Company",
+     "Bank of America Corporation",
+     "The Bank of New York Mellon Corporation",
+     "Capital One Financial Corporation",
+     "The Charles Schwab Corporation",
+     "Citigroup Inc.",
+     "Citizens Financial Group, Inc.",
+     "Discover Financial Services",
+     "Fifth Third Bancorp",
+     "The Goldman Sachs Group, Inc.",
+     "Huntington Bancshares Incorporated",
+     "JPMorgan Chase & Co.",
+     "KeyCorp",
+     "M&T Bank Corporation",
+     "Morgan Stanley",
+     "Northern Trust Corporation",
+     "The PNC Financial Services Group, Inc.",
+     "Regions Financial Corporation",
+     "State Street Corporation",
+     "Truist Financial Corporation",
+     "U.S. Bancorp",
+     "Wells Fargo & Company",
+     "First Citizens BancShares",
+     "New York Community Bancorp",
+     "Synchrony Financial"
+    ],
+    "metrics": [
+     {
+      "metric": "Share of banks well capitalized",
+      "value": "Over 99 percent, 2024 Q2"
+     },
+     {
+      "metric": "Large-bank office loan delinquency rate",
+      "value": "11.0 percent, 2024 Q2"
+     },
+     {
+      "metric": "Fair value losses on AFS securities",
+      "value": "$203 billion, down from $248 billion"
+     },
+     {
+      "metric": "Fair value losses on HTM securities",
+      "value": "$308 billion"
+     },
+     {
+      "metric": "Aggregate CET1 ratio, large banks",
+      "value": "About 13 percent, 2024 Q3"
+     },
+     {
+      "metric": "Large-bank return on equity",
+      "value": "12 percent, 2024 Q3"
+     }
+    ],
+    "governs_tables": [
+     "quarterly_financials",
+     "institution"
+    ],
+    "ai_relevance": "Final rule sets quality control standards for automated valuation models; LFI exams review capital and liquidity stress testing models."
+   },
+   "grounded": {
+    "institutions": [],
+    "tables": [
+     "quarterly_financials",
+     "institution"
+    ]
+   }
+  },
+  {
+   "file": "interagency-third-party-risk-guidance-2023.pdf",
+   "kind": "pdf",
+   "pages": 23,
+   "chars": 70636,
+   "type": "supervisory_guidance",
+   "data": {
+    "title": "Interagency Guidance on Third-Party Risk Management",
+    "issuer": "Federal Reserve Board, FDIC, OCC",
+    "published": "2023-06-07",
+    "doc_type": "supervisory_guidance",
+    "summary": "Final joint guidance setting sound risk management principles for banking organizations across the third-party relationship life cycle, tailored to risk and complexity, replacing each agency's prior guidance.",
+    "themes": [
+     {
+      "theme": "Retained responsibility",
+      "finding": "Using third parties does not diminish a bank's duty to operate safely and comply with law."
+     },
+     {
+      "theme": "Risk-based tailoring",
+      "finding": "Oversight should be commensurate with bank size, complexity, and relationship risk; critical activities need more rigor."
+     },
+     {
+      "theme": "Life cycle approach",
+      "finding": "Planning, due diligence, contract negotiation, ongoing monitoring, and termination form a continuous cycle."
+     },
+     {
+      "theme": "Board oversight",
+      "finding": "Board holds ultimate responsibility for third-party risk oversight and holding management accountable."
+     },
+     {
+      "theme": "Fintech and novel arrangements",
+      "finding": "Guidance covers all business arrangements, including novel fintech structures, even without contract or payment."
+     },
+     {
+      "theme": "Supervisory examination",
+      "finding": "Agencies review third-party risk management and may examine third parties directly and pursue enforcement."
+     }
+    ],
+    "expectations": [
+     {
+      "requirement": "Maintain complete inventory of third-party relationships, identifying critical activities",
+      "applies_to": "all supervised banking organizations",
+      "where": "Section B; D.3"
+     },
+     {
+      "requirement": "Identify critical activities using a sound methodology for heightened oversight",
+      "applies_to": "all supervised banking organizations",
+      "where": "Section B"
+     },
+     {
+      "requirement": "Tailor due diligence to risk; document due diligence limitations",
+      "applies_to": "banks selecting third parties",
+      "where": "Section C.2"
+     },
+     {
+      "requirement": "Negotiate contracts with audit, remediation, data access, and termination rights",
+      "applies_to": "banks contracting with third parties",
+      "where": "Section C.3"
+     },
+     {
+      "requirement": "Conduct ongoing monitoring commensurate with relationship risk and complexity",
+      "applies_to": "all supervised banking organizations",
+      "where": "Section C.4"
+     },
+     {
+      "requirement": "Board oversees third-party risk, sets risk appetite, approves policies",
+      "applies_to": "boards of directors",
+      "where": "Section D.1"
+     },
+     {
+      "requirement": "Conduct periodic independent reviews of third-party risk management processes",
+      "applies_to": "all supervised banking organizations",
+      "where": "Section D.2"
+     },
+     {
+      "requirement": "Ensure contracts subject third-party activities to regulatory examination",
+      "applies_to": "banks with relevant third-party relationships",
+      "where": "Section C.3.q"
+     }
+    ],
+    "institutions_named": [],
+    "metrics": [],
+    "governs_tables": [
+     "institution",
+     "consumer_complaint"
+    ],
+    "ai_relevance": "Applies to technology and fintech providers; covers information systems, data access, security testing, and monitoring of third-party technology used by banks."
+   },
+   "grounded": {
+    "institutions": [],
+    "tables": [
+     "institution",
+     "consumer_complaint"
+    ]
+   }
+  },
+  {
+   "file": "occ-semiannual-risk-perspective-fall-2024.pdf",
+   "kind": "pdf",
+   "pages": 40,
+   "chars": 80893,
+   "type": "risk_report",
+   "data": {
+    "title": "OCC Semiannual Risk Perspective Fall 2024",
+    "issuer": "Office of the Comptroller of the Currency",
+    "published": "2024-12",
+    "doc_type": "risk_report",
+    "summary": "OCC finds the federal banking system sound; highlights rising external fraud, stressed CRE office, elevated operational risk, compliance and fair lending model risks, varied NIMs, and lower first-half 2024 profitability.",
+    "themes": [
+     {
+      "theme": "External fraud",
+      "finding": "Check, wire, P2P and AI-enabled deepfake fraud increasing; slow investigations raise UDAP risk."
+     },
+     {
+      "theme": "Commercial credit",
+      "finding": "Moderate and stabilizing; CRE office stressed, multifamily luxury segment elevated."
+     },
+     {
+      "theme": "Operational risk",
+      "finding": "Elevated due to evolving cyber threats, third-party dependencies, and a mid-2024 flawed software update."
+     },
+     {
+      "theme": "Market risk",
+      "finding": "Funding costs rising slower; NIMs varied by size; unrealized securities losses remain a concern."
+     },
+     {
+      "theme": "Retail credit",
+      "finding": "Stable; delinquencies in cards and autos rising, normalizing from historic lows."
+     },
+     {
+      "theme": "Bank performance",
+      "finding": "System ROE fell to 12.2%; net income down 5.7% year over year."
+     }
+    ],
+    "expectations": [
+     {
+      "requirement": "Maintain fraud controls and monitoring to identify, investigate, mitigate, report fraud",
+      "applies_to": "all banks",
+      "where": "Part I; Part II.B"
+     },
+     {
+      "requirement": "Investigate fraud disputes timely per Regulation E and Regulation CC",
+      "applies_to": "all banks",
+      "where": "Part II.C Consumer Compliance"
+     },
+     {
+      "requirement": "Maintain accurate, timely risk ratings and forward-looking ACL",
+      "applies_to": "banks with CRE and loan portfolios",
+      "where": "Part II.A"
+     },
+     {
+      "requirement": "Inventory encryption use and assess third-party post-quantum transition plans",
+      "applies_to": "all banks",
+      "where": "Part II.B Cybersecurity"
+     },
+     {
+      "requirement": "Stress test deposit assumptions assuming higher deposit competition",
+      "applies_to": "all banks",
+      "where": "Part II.D"
+     },
+     {
+      "requirement": "Identify and manage fair lending risk in AI/ML models",
+      "applies_to": "banks using AI and ML",
+      "where": "Part II.C CRA/Fair Lending"
+     },
+     {
+      "requirement": "Revisit BSA/AML monitoring exclusions and data governance periodically",
+      "applies_to": "all banks",
+      "where": "Part II.C BSA/AML"
+     },
+     {
+      "requirement": "Follow Interpretive Letter 1179 before crypto or stablecoin activities",
+      "applies_to": "banks engaging in digital assets",
+      "where": "Part II.B"
+     }
+    ],
+    "institutions_named": [],
+    "metrics": [
+     {
+      "metric": "Federal banking system return on equity",
+      "value": "12.2%, down from 13.3%"
+     },
+     {
+      "metric": "System net income change year over year",
+      "value": "-5.7% ($97B to $92B)"
+     },
+     {
+      "metric": "Mail theft check fraud BSA reports",
+      "value": "15,417; 88% filed by banks"
+     },
+     {
+      "metric": "Cumulative nine-quarter deposit beta",
+      "value": "54.0%"
+     },
+     {
+      "metric": "Office vacancy rate",
+      "value": "Record 13.8%"
+     },
+     {
+      "metric": "Noncurrent loan rate, total loans",
+      "value": "1.0%, up from 0.8%"
+     }
+    ],
+    "governs_tables": [
+     "quarterly_financials",
+     "consumer_complaint"
+    ],
+    "ai_relevance": "Warns AI enables deepfake fraud; generative AI raises compliance and operational risk; LLMs need data governance; AI/ML lending models pose fair lending risk."
+   },
+   "grounded": {
+    "institutions": [],
+    "tables": [
+     "quarterly_financials",
+     "consumer_complaint"
+    ]
+   }
+  }
+ ]
+}

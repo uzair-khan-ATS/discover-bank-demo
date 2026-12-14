@@ -1,0 +1,54 @@
+[
+ {
+  "from": "bank_failure.cert",
+  "to": "institution.cert",
+  "rows": 3632,
+  "matched": 3632,
+  "coverage": 1,
+  "origin": "discover",
+  "reason": "Name match and full coverage; cert is the standard institution identifier used across these banking regulatory tables."
+ },
+ {
+  "from": "branch.cert",
+  "to": "institution.cert",
+  "rows": 77954,
+  "matched": 77954,
+  "coverage": 1,
+  "origin": "discover",
+  "reason": "Name match and full coverage; branch belongs to an institution identified by cert."
+ },
+ {
+  "from": "branch.fi_uninum",
+  "to": "branch.uninum",
+  "rows": 77954,
+  "matched": 77954,
+  "coverage": 1,
+  "origin": "discover",
+  "reason": "Name match (fi_uninum references uninum) and full coverage; likely a self-reference to a head-office/financial-institution branch record."
+ },
+ {
+  "from": "quarterly_financials.cert",
+  "to": "institution.cert",
+  "rows": 149112,
+  "matched": 147487,
+  "coverage": 0.9891021514029723,
+  "origin": "discover",
+  "reason": "Name match and near-full coverage; quarterly financials are reported per institution identified by cert."
+ },
+ {
+  "from": "structure_event.cert",
+  "to": "institution.cert",
+  "rows": 66640,
+  "matched": 63679,
+  "coverage": 0.9555672268907563,
+  "origin": "measured"
+ },
+ {
+  "from": "structure_event.acq_uninum",
+  "to": "branch.uninum",
+  "rows": 5566,
+  "matched": 3990,
+  "coverage": 0.7168523176428315,
+  "origin": "measured"
+ }
+]
