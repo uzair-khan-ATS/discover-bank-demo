@@ -6,6 +6,8 @@ Everything needed to run it is in this repo: the database (as a dump), Discover'
 
 ## Run it
 
+Full guide, with checks and fixes for common problems: [HOW_TO_RUN.md](HOW_TO_RUN.md).
+
 Needs Docker Desktop, Node.js 20 or later, and the AWS CLI with access to the `forge` profile (for the agent).
 
 1. **Once per machine:** run `Setup demo.cmd`. It creates the Postgres container `bank-ops-postgres` on 127.0.0.1:5441, restores `db/banking_ops.dump`, and installs the app's packages.
